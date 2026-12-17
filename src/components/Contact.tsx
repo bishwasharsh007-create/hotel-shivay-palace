@@ -31,7 +31,8 @@ export const Contact = ({ sourceLabel = 'Homepage' }: ContactProps): ReactElemen
               Plan Your Stay at {hotelData.name}
             </h2>
             <p className="font-body text-body-md text-muted">
-              Send your dates directly to our front desk on WhatsApp—no third-party booking fees.
+              Submit your stay dates below to send a booking enquiry directly to our reception team—no
+              third-party booking fees.
             </p>
           </div>
 

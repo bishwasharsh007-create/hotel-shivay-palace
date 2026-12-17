@@ -236,7 +236,13 @@ const sendViaResend = async (
     signal: AbortSignal.timeout(4500),
   })
 
-  return res.ok
+  if (!res.ok) {
+    const errorBody = await res.text().catch(() => '')
+    console.error('[api/enquiry] Resend rejected request:', res.status, errorBody)
+    return false
+  }
+
+  return true
 }
 
 const sendViaWebhook = async (
@@ -254,7 +260,13 @@ const sendViaWebhook = async (
     signal: AbortSignal.timeout(4000),
   })
 
-  return res.ok
+  if (!res.ok) {
+    const errorBody = await res.text().catch(() => '')
+    console.error('[api/enquiry] Webhook rejected request:', res.status, errorBody)
+    return false
+  }
+
+  return true
 }
 
 export const POST = async (request: NextRequest): Promise<NextResponse> => {

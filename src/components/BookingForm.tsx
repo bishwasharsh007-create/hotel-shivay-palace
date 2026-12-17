@@ -9,6 +9,8 @@ import {
   Copy,
   Check,
   Phone,
+  Send,
+  AlertCircle,
 } from 'lucide-react'
 import { hotelData } from '@/data/hotel'
 import { trackEvent } from '@/lib/analytics'
@@ -105,6 +107,8 @@ export const BookingForm = ({
 
   const [formData, setFormData] = useState<BookingFormState>(initialFormState)
   const [honeypot, setHoneypot] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
   const [overrides, setOverrides] = useState<{
     queryKey: string
     roomType?: string
@@ -190,10 +194,10 @@ export const BookingForm = ({
     return Object.keys(newErrors).length === 0
   }
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>): void => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault()
 
-    if (!validateForm()) return
+    if (isSubmitting || !validateForm()) return
 
     const resolvedRoomType = selectedRoomType || 'Any available room'
     const resolvedGuests = Number(selectedGuests) || 2
@@ -210,39 +214,56 @@ export const BookingForm = ({
     )
     const whatsappUrl = `${whatsappBaseUrl}?text=${encodeURIComponent(summaryText)}`
 
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+    setIsSubmitting(true)
+    setSubmitError(null)
 
-    trackEvent('booking_form_submit', {
-      room_type: resolvedRoomType,
-      guests: resolvedGuests,
-      nights,
-      source_page: sourcePage,
-    })
+    try {
+      const response = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          mobile: formData.mobile.trim(),
+          email: formData.email.trim(),
+          checkIn: selectedCheckIn,
+          checkOut: selectedCheckOut,
+          guests: resolvedGuests,
+          roomType: resolvedRoomType,
+          specialRequests: formData.specialRequests.trim(),
+          sourcePage,
+          website: honeypot,
+        }),
+      })
 
-    void fetch('/api/enquiry', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: formData.name.trim(),
-        mobile: formData.mobile.trim(),
-        email: formData.email.trim(),
-        checkIn: selectedCheckIn,
-        checkOut: selectedCheckOut,
+      if (!response.ok) {
+        const data = (await response.json().catch(() => ({}))) as { error?: string }
+        setSubmitError(
+          data.error ||
+            'Could not send email enquiry right now. Please message us on WhatsApp or call reception.'
+        )
+        return
+      }
+
+      trackEvent('booking_form_submit', {
+        room_type: resolvedRoomType,
         guests: resolvedGuests,
-        roomType: resolvedRoomType,
-        specialRequests: formData.specialRequests.trim(),
-        sourcePage,
-        website: honeypot,
-      }),
-      keepalive: true,
-    }).catch(() => {})
+        nights,
+        source_page: sourcePage,
+      })
 
-    setCopied(false)
-    setSubmittedEnquiry({
-      whatsappUrl,
-      summaryText,
-      forQueryKey: queryKey,
-    })
+      setCopied(false)
+      setSubmittedEnquiry({
+        whatsappUrl,
+        summaryText,
+        forQueryKey: queryKey,
+      })
+    } catch {
+      setSubmitError(
+        'Network error while sending your enquiry. Please message us on WhatsApp or call reception.'
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const handleChange = (
@@ -259,6 +280,9 @@ export const BookingForm = ({
     setFormData((prev) => ({ ...prev, [name]: value }))
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }))
+    }
+    if (submitError) {
+      setSubmitError(null)
     }
   }
 
@@ -285,11 +309,11 @@ export const BookingForm = ({
           <CheckCircle className="w-8 h-8 text-pine" aria-hidden="true" />
         </div>
         <h3 className="font-headline text-headline-md text-primary mb-3">
-          Continue on WhatsApp
+          Booking Enquiry Sent
         </h3>
         <p className="font-body text-body-md text-muted mb-6">
-          Your booking details are ready. If WhatsApp did not open automatically, use the buttons
-          below to send your enquiry directly to our reception team.
+          Thank you—your stay details have been sent to our reception team. We typically respond
+          within 2 hours. You can also message us directly on WhatsApp if you prefer.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
@@ -301,7 +325,7 @@ export const BookingForm = ({
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-pine text-on-pine hover:bg-deep-indigo transition-colors font-label text-label-lg"
           >
             <MessageCircle className="w-5 h-5" aria-hidden="true" />
-            <span>Open WhatsApp Chat</span>
+            <span>Also Message on WhatsApp</span>
           </a>
 
           <button
@@ -496,12 +520,52 @@ export const BookingForm = ({
       </label>
 
       <div className="sm:col-span-2 flex flex-col gap-3 pt-2">
+        {submitError && (
+          <div
+            role="alert"
+            className="rounded-DEFAULT border border-error/40 bg-error/10 text-error px-4 py-3 flex flex-col gap-2 text-body-md"
+          >
+            <div className="flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-1" aria-hidden="true" />
+              <span>{submitError}</span>
+            </div>
+            <div className="flex flex-wrap gap-3 pl-6">
+              <a
+                href={`${whatsappBaseUrl}?text=${encodeURIComponent(
+                  buildWhatsappSummary(
+                    formData,
+                    selectedCheckIn,
+                    selectedCheckOut,
+                    selectedGuests,
+                    selectedRoomType,
+                    sourceLabel
+                  )
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { placement: 'booking_fallback' })}
+                className="font-semibold underline"
+              >
+                Send on WhatsApp instead
+              </a>
+              <a
+                href={phoneHref}
+                onClick={() => trackEvent('phone_click', { placement: 'contact' })}
+                className="font-semibold underline tabular-nums"
+              >
+                Call {phoneDisplay}
+              </a>
+            </div>
+          </div>
+        )}
+
         <button
           type="submit"
-          className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-accent text-on-accent hover:bg-accent-hover transition-colors duration-state-change font-label text-label-lg"
+          disabled={isSubmitting}
+          className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-accent text-on-accent hover:bg-accent-hover disabled:opacity-60 transition-colors duration-state-change font-label text-label-lg"
         >
-          <MessageCircle className="w-5 h-5" aria-hidden="true" />
-          <span>Enquire on WhatsApp</span>
+          <Send className="w-4 h-4" aria-hidden="true" />
+          <span>{isSubmitting ? 'Sending Enquiry...' : 'Send Booking Enquiry'}</span>
         </button>
         <p className="font-body text-body-md text-muted text-center">
           2-hour response guarantee · Free cancellation up to {hotelData.policies.freeCancellationWindow} · Refunds in {hotelData.policies.refundTimeline}
