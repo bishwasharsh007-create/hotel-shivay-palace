@@ -13,16 +13,19 @@ import { FaqSection } from '@/components/FaqSection'
 import { Contact } from '@/components/Contact'
 import { Footer } from '@/components/Footer'
 import { JsonLd } from '@/components/JsonLd'
-import { HOME_FAQS, hotelData } from '@/data/hotel'
+import { HOME_FAQS } from '@/data/hotel'
 import { buildHotelSchemaGraph } from '@/lib/schema'
 import { buildPageMetadata } from '@/lib/metadata'
 
+const homeDescription =
+  '3-star boutique hotel in Muni Ki Reti near Janki Setu Parking (220 m). AC rooms from ₹2,399, 100% Pure Veg Rooftop Cafe & walk to Swarg Ashram.'
+
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Hotel Shivay Palace | 3-Star Hotel Near Janki Setu & Parmarth Niketan, Rishikesh',
-  description: hotelData.description,
+  title: 'Hotel Shivay Palace | 3-Star Hotel in Muni Ki Reti, Rishikesh',
+  description: homeDescription,
   path: '/',
-  ogTitle: 'Hotel Shivay Palace | 3-Star Hotel Near Janki Setu, Rishikesh',
-  ogDescription: hotelData.description,
+  ogTitle: 'Hotel Shivay Palace | 3-Star Hotel in Muni Ki Reti, Rishikesh',
+  ogDescription: homeDescription,
 })
 
 const HomePage = (): ReactElement => {
@@ -35,7 +38,7 @@ const HomePage = (): ReactElement => {
       <main className="flex-1">
         <Hero />
         <About />
-        <Rooms />
+        <Rooms heading="AC Rooms & Nightly Tariffs in Muni Ki Reti" />
         <RooftopCafe />
         <Gallery />
         <Amenities />

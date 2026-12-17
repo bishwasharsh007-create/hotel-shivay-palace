@@ -10,13 +10,13 @@ import { buildGalleryPageSchema } from '@/lib/schema'
 import { buildPageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Photo Gallery | ${hotelData.name} Rishikesh`,
+  title: 'Hotel Photos: Rooms & Rooftop Cafe | Hotel Shivay Palace',
   description:
-    'Browse photos of Deluxe and Premium rooms, our signature Rooftop Cafe, restaurant dining, 24x7 reception, and Himalayan views near Janki Setu in Rishikesh.',
+    'View real photos of our AC rooms, 100% Pure Veg Rooftop Cafe, reception, and Himalayan views near Janki Setu in Muni Ki Reti, Rishikesh.',
   path: '/gallery',
-  ogTitle: `Photo Gallery | ${hotelData.name} Rishikesh`,
+  ogTitle: 'Hotel Photos: Rooms & Rooftop Cafe | Hotel Shivay Palace',
   ogDescription:
-    'Visual tour of rooms, rooftop cafe, dining area, and surroundings at Hotel Shivay Palace.',
+    'Visual tour of rooms, 100% Pure Veg rooftop cafe, reception, and surroundings at Hotel Shivay Palace.',
 })
 
 const GalleryPage = (): ReactElement => {
@@ -41,7 +41,7 @@ const GalleryPage = (): ReactElement => {
               Visual Tour
             </p>
             <h1 className="font-serif text-3xl md:text-5xl font-bold mb-4">
-              Explore Hotel Shivay Palace
+              Hotel Shivay Palace Photos: Rooms &amp; Pure Veg Rooftop Cafe
             </h1>
             <p className="text-white/80 max-w-2xl text-lg">
               Filter by rooms, rooftop cafe, reception, and scenic surroundings in
@@ -52,6 +52,9 @@ const GalleryPage = (): ReactElement => {
 
         <section className="section-padding bg-gray-50">
           <div className="container-custom">
+            <h2 className="font-serif text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
+              Rooms, Pure Veg Rooftop Cafe &amp; Property Views
+            </h2>
             <GalleryLightbox
               images={hotelData.galleryImages}
               filters={hotelData.galleryFilters}

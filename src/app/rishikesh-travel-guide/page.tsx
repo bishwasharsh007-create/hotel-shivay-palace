@@ -22,9 +22,9 @@ import { buildPageMetadata } from '@/lib/metadata'
 import { buildTravelGuidePageSchema } from '@/lib/schema'
 
 const PAGE_PATH = '/rishikesh-travel-guide'
-const PAGE_TITLE = `Rishikesh Travel Guide: Janki Setu Parking, Ganga Aarti & Swarg Ashram Walk | ${hotelData.name}`
+const PAGE_TITLE = 'Rishikesh Guide: Janki Setu Parking, Ganga Aarti & Ashrams'
 const PAGE_DESCRIPTION =
-  'Practical local guide covering Janki Setu car parking, Parmarth Niketan vs. Purnanand Ghat Ganga Aarti, Beatles Ashram (84 Kutia) & Swarg Ashram walking loop, Tapovan vs. Muni Ki Reti stay comparison, and a 2-day itinerary.'
+  'Local guide to Janki Setu car parking, Parmarth Niketan vs. Purnanand Ghat Ganga Aarti, Beatles Ashram (84 Kutia) walk, Tapovan vs. Muni Ki Reti & 2-day plan.'
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -195,7 +195,7 @@ const RishikeshTravelGuidePage = (): ReactElement => {
               Local Visitor Utility Guide · Updated December 2026
             </p>
             <h1 className="font-headline text-display-md-mobile md:text-display-lg text-white max-w-4xl leading-tight mb-5">
-              Rishikesh Travel Guide: Janki Setu Parking, Ganga Aarti &amp; Swarg Ashram Walk
+              Rishikesh Travel Guide: Janki Setu Parking, Ganga Aarti &amp; Swarg Ashram
             </h1>
             <p className="font-body text-body-lg text-white/90 max-w-3xl leading-relaxed mb-8">
               An exact, ground-verified walking and logistics guide written from Muni Ki Reti—so

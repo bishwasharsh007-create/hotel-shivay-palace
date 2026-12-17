@@ -23,11 +23,11 @@ import { buildCafePageSchema } from '@/lib/schema'
 import { buildPageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Pure Veg Rooftop Cafe Near Janki Setu, Muni Ki Reti, Rishikesh | ${hotelData.name}`,
+  title: 'Pure Veg Rooftop Cafe Near Janki Setu | Hotel Shivay Palace',
   description:
-    'Visit our 100% Pure Veg Rooftop Cafe near Janki Setu in Muni Ki Reti, Rishikesh. Open 7:00 AM to 11:00 PM last order with 50+ veg items, Himalayan views, and walk-in dining.',
+    '100% Pure Veg Rooftop Cafe in Muni Ki Reti, 3 min from Janki Setu Parking. Open 7 AM–11 PM last order with 50+ veg items & Himalayan sunset views.',
   path: '/rooftop-cafe',
-  ogTitle: `Pure Veg Rooftop Cafe Near Janki Setu | ${hotelData.name}`,
+  ogTitle: 'Pure Veg Rooftop Cafe Near Janki Setu | Hotel Shivay Palace',
   ogDescription:
     '100% Pure Vegetarian rooftop dining with Himalayan views, 3 minutes from Janki Setu Parking in Rishikesh.',
 })
@@ -80,7 +80,7 @@ const RooftopCafePage = (): ReactElement => {
               </p>
             </div>
             <h1 className="font-headline text-display-md-mobile md:text-display-md font-bold mb-5 max-w-4xl leading-tight">
-              Pure Veg Rooftop Cafe Near Janki Setu, Muni Ki Reti, Rishikesh
+              100% Pure Veg Rooftop Cafe Near Janki Setu, Rishikesh
             </h1>
             <p className="text-white/90 text-lg max-w-3xl mb-8 leading-relaxed">
               Perched atop {hotelData.name} behind Shri Kailash Ashram (220 m from Janki Setu
@@ -224,6 +224,17 @@ const RooftopCafePage = (): ReactElement => {
                   hotel) onto the Muni Ki Reti bank, and take the short lane behind Shri Kailash
                   Ashram—no auto-rickshaw needed.
                 </p>
+                <div className="flex flex-wrap gap-5 mt-3 font-label text-label-md">
+                  <Link href="/rooms" className="text-pine hover:text-primary transition-colors">
+                    Explore AC Rooms &rarr;
+                  </Link>
+                  <Link
+                    href="/stay-near-janki-setu"
+                    className="text-pine hover:text-primary transition-colors"
+                  >
+                    Directions From Janki Setu Parking &rarr;
+                  </Link>
+                </div>
               </div>
             </div>
 

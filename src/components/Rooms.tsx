@@ -9,6 +9,7 @@ export interface RoomsProps {
   enquireTarget?: 'home' | 'contact'
   showViewAllLink?: boolean
   sourcePage?: string
+  heading?: string
 }
 
 const roomFooterNotes: Record<string, string> = {
@@ -22,6 +23,7 @@ export const Rooms = ({
   enquireTarget = 'home',
   showViewAllLink = true,
   sourcePage,
+  heading = 'AC Rooms & Nightly Tariffs',
 }: RoomsProps): ReactElement => {
   return (
     <section id="rooms" className="bg-surface-container py-section-sm md:py-section-lg border-b border-outline">
@@ -32,7 +34,7 @@ export const Rooms = ({
               Accommodations
             </span>
             <h2 className="font-headline text-display-md-mobile md:text-display-md text-primary text-balance">
-              Thoughtfully Appointed Rooms
+              {heading}
             </h2>
             <p className="font-body text-body-lg text-muted text-pretty">
               Four calm room categories designed for families, couples, and solo spiritual travelers.

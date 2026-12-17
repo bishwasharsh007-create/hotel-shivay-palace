@@ -24,9 +24,9 @@ import { buildPageMetadata } from '@/lib/metadata'
 import { buildLocalStayPageSchema } from '@/lib/schema'
 
 const PAGE_PATH = '/stay-near-janki-setu'
-const PAGE_TITLE = `Hotel Near Janki Setu & Parmarth Niketan, Rishikesh | ${hotelData.name}`
+const PAGE_TITLE = 'Hotel Near Janki Setu & Parmarth Niketan | Shivay Palace'
 const PAGE_DESCRIPTION =
-  'Car-accessible 3-star hotel in Muni Ki Reti behind Shri Kailash Ashram, 3-minute walk to Janki Setu Parking (220 m). AC rooms from ₹2,399, 100% Pure Veg Rooftop Cafe, and walk across Janki Setu to Parmarth Niketan, Gita Bhawan & Ram Jhula.'
+  'Car-accessible stay behind Shri Kailash Ashram, 220 m to Janki Setu Parking. Walk across Janki Setu to Parmarth Niketan, Gita Bhawan & Ram Jhula.'
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -116,7 +116,7 @@ const StayNearJankiSetuPage = (): ReactElement => {
               Muni Ki Reti · Car-Accessible West Bank
             </p>
             <h1 className="font-headline text-display-md-mobile md:text-display-lg text-white max-w-4xl leading-tight mb-5">
-              Boutique 3-Star Hotel Near Janki Setu, Muni Ki Reti, Rishikesh
+              Hotel Near Janki Setu Parking &amp; Parmarth Niketan, Rishikesh
             </h1>
             <p className="font-body text-body-lg text-white/90 max-w-3xl leading-relaxed mb-8">
               Hotel Shivay Palace sits behind Shri Kailash Ashram (51 m) on the car-accessible Muni
@@ -301,7 +301,12 @@ const StayNearJankiSetuPage = (): ReactElement => {
           </div>
         </section>
 
-        <Rooms enquireTarget="contact" showViewAllLink={false} sourcePage={PAGE_PATH} />
+        <Rooms
+          enquireTarget="contact"
+          showViewAllLink={false}
+          sourcePage={PAGE_PATH}
+          heading="AC Rooms Near Janki Setu Starting ₹2,399"
+        />
 
         <section className="py-12 px-5 md:px-6 bg-surface border-b border-outline">
           <div className="max-w-7xl mx-auto bg-deep-indigo text-white rounded-2xl p-6 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">

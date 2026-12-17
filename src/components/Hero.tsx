@@ -52,7 +52,7 @@ export const Hero = (): ReactElement => {
           </div>
 
           <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-on-deep-indigo text-balance drop-shadow-sm">
-            Three-Star Boutique Hotel Near Janki Setu, Rishikesh
+            3-Star Boutique Hotel &amp; Pure Veg Rooftop Cafe in Muni Ki Reti, Rishikesh
           </h1>
 
           <p className="font-body text-body-lg text-on-deep-indigo/95 max-w-prose text-pretty drop-shadow-sm">

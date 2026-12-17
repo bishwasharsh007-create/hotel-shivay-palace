@@ -13,13 +13,13 @@ import { buildRoomsPageSchema } from '@/lib/schema'
 import { buildPageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Rooms & Suites Near Janki Setu & Hemkund Sahib | ${hotelData.name} Rishikesh`,
+  title: 'Rooms & Tariffs in Muni Ki Reti | Hotel Shivay Palace',
   description:
-    'Family hotel near Janki Setu (450 m) and Hemkund Sahib Gurudwara (600 m), and a couple-friendly stay near Ram Jhula & Beatles Ashram. AC rooms starting ₹2,399/night with Wi-Fi and 24x7 reception.',
+    'Book AC Standard, Deluxe & Premium rooms near Janki Setu (450 m) & Hemkund Sahib Gurudwara (600 m). Tariffs from ₹2,399/night with Wi-Fi & 24x7 desk.',
   path: '/rooms',
-  ogTitle: `Rooms & Suites | ${hotelData.name} Rishikesh`,
+  ogTitle: 'Rooms & Tariffs in Muni Ki Reti | Hotel Shivay Palace',
   ogDescription:
-    'Compare 4 boutique room categories near Janki Setu, Muni Ki Reti & Swarg Ashram in Rishikesh.',
+    'Compare 4 AC room categories near Janki Setu & Gurudwara Sri Hemkunt Sahib starting ₹2,399/night.',
 })
 
 const RoomsPage = (): ReactElement => {
@@ -44,7 +44,7 @@ const RoomsPage = (): ReactElement => {
               Accommodations in Muni Ki Reti
             </p>
             <h1 className="font-serif text-3xl md:text-5xl font-bold mb-4">
-              Rooms &amp; Suites Near Janki Setu, Rishikesh
+              AC Rooms &amp; Suites in Muni Ki Reti, Rishikesh
             </h1>
             <p className="text-white/80 max-w-3xl text-lg leading-relaxed">
               Four private, air-conditioned room categories on the car-accessible Muni Ki Reti
@@ -56,7 +56,11 @@ const RoomsPage = (): ReactElement => {
           </div>
         </section>
 
-        <Rooms enquireTarget="contact" showViewAllLink={false} />
+        <Rooms
+          enquireTarget="contact"
+          showViewAllLink={false}
+          heading="4 AC Room Categories Near Janki Setu"
+        />
 
         <section className="section-padding bg-white">
           <div className="container-custom">
@@ -153,6 +157,32 @@ const RoomsPage = (): ReactElement => {
                     .
                   </p>
                 </div>
+              </div>
+            </div>
+
+            <div className="mt-8 bg-primary-50 border border-primary-100 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+              <span className="font-serif text-lg font-semibold text-gray-900">
+                Explore Dining &amp; Nearby Stay Guides:
+              </span>
+              <div className="flex flex-wrap gap-5 text-sm font-semibold">
+                <Link
+                  href="/rooftop-cafe"
+                  className="text-primary-700 hover:text-accent-600 transition-colors"
+                >
+                  100% Pure Veg Rooftop Cafe &rarr;
+                </Link>
+                <Link
+                  href="/stay-near-janki-setu"
+                  className="text-primary-700 hover:text-accent-600 transition-colors"
+                >
+                  Stay Near Janki Setu Guide &rarr;
+                </Link>
+                <Link
+                  href="/stay-near-hemkund-sahib-gurudwara"
+                  className="text-primary-700 hover:text-accent-600 transition-colors"
+                >
+                  Near Hemkund Sahib Gurudwara &rarr;
+                </Link>
               </div>
             </div>
           </div>

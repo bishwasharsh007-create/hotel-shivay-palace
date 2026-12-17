@@ -14,7 +14,7 @@ import { buildPageMetadata } from '@/lib/metadata'
 export const metadata: Metadata = buildPageMetadata({
   title: `Contact & Directions Near Janki Setu | ${hotelData.name}`,
   description:
-    'Book your stay or get directions to Hotel Shivay Palace, behind Shri Kailash Aashram, near Janki Setu, Muni Ki Reti, Rishikesh 249137. Call or WhatsApp +91 80066 17733.',
+    'Book direct or get directions to Hotel Shivay Palace, behind Shri Kailash Ashram, Muni Ki Reti, Rishikesh 249137. Call/WhatsApp +91 80066 17733.',
   path: '/contact',
   ogTitle: `Contact & Directions | ${hotelData.name} Rishikesh`,
   ogDescription:
@@ -43,7 +43,7 @@ const ContactPage = (): ReactElement => {
               Reservations &amp; Location
             </p>
             <h1 className="font-serif text-3xl md:text-5xl font-bold mb-4">
-              Contact &amp; Directions in Rishikesh
+              Contact &amp; Directions in Muni Ki Reti, Rishikesh
             </h1>
             <p className="text-white/80 max-w-2xl text-lg">
               Send your booking enquiry directly on WhatsApp, call our 24x7 desk at{' '}

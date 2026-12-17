@@ -24,9 +24,9 @@ import { buildPageMetadata } from '@/lib/metadata'
 import { buildLocalStayPageSchema } from '@/lib/schema'
 
 const PAGE_PATH = '/stay-near-hemkund-sahib-gurudwara'
-const PAGE_TITLE = `Hotel Near Hemkund Sahib Gurudwara, Rishikesh | ${hotelData.name}`
+const PAGE_TITLE = 'Hotel Near Hemkund Sahib Gurudwara | Hotel Shivay Palace'
 const PAGE_DESCRIPTION =
-  'Clean 3-star family hotel 600 m (8-min walk / 3-min drive via NH-7) from Gurudwara Sri Hemkunt Sahib in Muni Ki Reti, Rishikesh. 24x7 reception, family rooms from ₹2,399, and 100% Pure Veg dining.'
+  'Family hotel 600 m (8-min walk / 3-min drive via NH-7) from Gurudwara Sri Hemkunt Sahib, Muni Ki Reti. 24x7 desk, AC rooms ₹2,399+ & Pure Veg dining.'
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -209,7 +209,12 @@ const StayNearHemkundSahibPage = (): ReactElement => {
           </div>
         </section>
 
-        <Rooms enquireTarget="contact" showViewAllLink={false} sourcePage={PAGE_PATH} />
+        <Rooms
+          enquireTarget="contact"
+          showViewAllLink={false}
+          sourcePage={PAGE_PATH}
+          heading="Family & Group Rooms for Hemkund Sahib Yatris"
+        />
 
         <section className="py-12 px-5 md:px-6 bg-surface border-b border-outline">
           <div className="max-w-7xl mx-auto bg-deep-indigo text-white rounded-2xl p-6 md:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
