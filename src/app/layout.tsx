@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   verification: {
-    google: 'amvF57Mf-xo15V5hf8DDZ1zhjnovZuhTK0XdSJV3MuM',
+    google: 'mF6G-lUF5yb96ehgNeYvn7Q4NSGuwYcb8J5UM0ZOWCU',
   },
   icons: {
     icon: [
