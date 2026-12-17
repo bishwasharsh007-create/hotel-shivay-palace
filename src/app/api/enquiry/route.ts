@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { hotelData } from '@/data/hotel'
+import { buildBookingEnquiryEmail } from '@/lib/emailTemplate'
 
 interface RawEnquiryPayload {
   name?: unknown
@@ -101,14 +102,6 @@ const normalizeIndianMobile = (raw: string): string | null => {
   return /^[6-9]\d{9}$/.test(normalized) ? normalized : null
 }
 
-const escapeHtml = (value: string): string =>
-  value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
-
 const validatePayload = (
   body: RawEnquiryPayload
 ): { ok: true; data: ValidatedEnquiry } | { ok: false; error: string } => {
@@ -188,36 +181,7 @@ const sendViaResend = async (
     `${hotelData.name} <onboarding@resend.dev>`
   const to = process.env.LEAD_TO_EMAIL?.trim() || hotelData.email
 
-  const subject = `[Booking Enquiry] ${enquiry.name} · ${enquiry.roomType} (${enquiry.checkIn} to ${enquiry.checkOut})`
-
-  const text = [
-    `New Website Booking Enquiry — ${hotelData.name}`,
-    `Name: ${enquiry.name}`,
-    `Mobile: +91 ${enquiry.mobile}`,
-    `Email: ${enquiry.email || 'Not provided'}`,
-    `Check-in: ${enquiry.checkIn}`,
-    `Check-out: ${enquiry.checkOut} (${enquiry.nights} night${enquiry.nights === 1 ? '' : 's'})`,
-    `Guests: ${enquiry.guests}`,
-    `Room Type: ${enquiry.roomType}`,
-    `Special Requests: ${enquiry.specialRequests || 'None'}`,
-    `Source Page: ${enquiry.sourcePage}`,
-    `Captured At: ${new Date().toISOString()}`,
-  ].join('\n')
-
-  const html = `
-    <h2>New Website Booking Enquiry — ${escapeHtml(hotelData.name)}</h2>
-    <table cellpadding="6" cellspacing="0" border="1" style="border-collapse:collapse;font-family:sans-serif;font-size:14px;">
-      <tr><td><strong>Name</strong></td><td>${escapeHtml(enquiry.name)}</td></tr>
-      <tr><td><strong>Mobile</strong></td><td>+91 ${escapeHtml(enquiry.mobile)}</td></tr>
-      <tr><td><strong>Email</strong></td><td>${escapeHtml(enquiry.email || 'Not provided')}</td></tr>
-      <tr><td><strong>Check-in</strong></td><td>${escapeHtml(enquiry.checkIn)}</td></tr>
-      <tr><td><strong>Check-out</strong></td><td>${escapeHtml(enquiry.checkOut)} (${enquiry.nights} nights)</td></tr>
-      <tr><td><strong>Guests</strong></td><td>${enquiry.guests}</td></tr>
-      <tr><td><strong>Room Type</strong></td><td>${escapeHtml(enquiry.roomType)}</td></tr>
-      <tr><td><strong>Special Requests</strong></td><td>${escapeHtml(enquiry.specialRequests || 'None')}</td></tr>
-      <tr><td><strong>Source Page</strong></td><td>${escapeHtml(enquiry.sourcePage)}</td></tr>
-    </table>
-  `
+  const { subject, html, text } = buildBookingEnquiryEmail(enquiry)
 
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
