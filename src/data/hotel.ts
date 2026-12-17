@@ -86,7 +86,7 @@ export const hotelData = {
   },
   googleMapsUrl: 'https://maps.app.goo.gl/ZeNcWrXUKYNx6DXw7',
   googleMapsEmbedUrl:
-    'https://www.openstreetmap.org/export/embed.html?bbox=78.2995%2C30.1135%2C78.3095%2C30.1200&layer=mapnik&marker=30.1168167%2C78.3043678',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3451.209550484328!2d78.3043678!3d30.1168167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3909176240e3fcb7%3A0xe531e900f4d4795e!2sHotel%20Shivay%20Palace!5e0!3m2!1sen!2sin!4v1797516448093!5m2!1sen!2sin',
   social: {
     facebook: 'https://www.facebook.com/people/Hotel-Shivay-Palace/61576410223206/',
     instagram: 'https://www.instagram.com/hotelshivaypalacerishikesh',

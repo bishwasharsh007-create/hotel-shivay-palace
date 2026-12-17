@@ -87,7 +87,7 @@ export const Location = (): ReactElement => {
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
               title="Hotel Shivay Palace Location Map"
               className="w-full h-full relative z-0"
             />
