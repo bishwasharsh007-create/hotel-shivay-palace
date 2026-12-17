@@ -1,0 +1,150 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import type { ReactElement } from 'react'
+import { Facebook, Instagram } from 'lucide-react'
+import { hotelData } from '@/data/hotel'
+
+interface TripadvisorIconProps {
+  className?: string
+}
+
+const TripadvisorIcon = ({ className }: TripadvisorIconProps): ReactElement => {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2.5 14.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5zm5 0c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5zm-5-5.5c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm5 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+    </svg>
+  )
+}
+
+export const Footer = (): ReactElement => {
+  return (
+    <footer className="bg-deep-indigo text-on-deep-indigo border-t border-on-deep-indigo/15">
+      <div className="max-w-7xl mx-auto px-5 md:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div className="lg:col-span-4 flex flex-col gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-full bg-surface-elevated overflow-hidden flex items-center justify-center shrink-0">
+              <Image
+                src={hotelData.logoPath}
+                alt={`${hotelData.name} official emblem`}
+                width={44}
+                height={44}
+                className="w-10 h-10 object-contain"
+              />
+            </div>
+            <span className="font-headline text-title-lg text-on-deep-indigo">
+              {hotelData.name}
+            </span>
+          </div>
+          <p className="font-body text-body-md text-muted-on-dark text-pretty">
+            Three-Star Boutique Hotel &amp; Signature Rooftop Cafe in Muni Ki Reti, Rishikesh.
+            150 m from Janki Setu.
+          </p>
+          <div className="flex items-center gap-3 pt-1">
+            <a
+              href={hotelData.social.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="w-9 h-9 rounded-full border border-on-deep-indigo/25 flex items-center justify-center text-muted-on-dark hover:text-accent-light hover:border-accent-light transition-colors duration-state-change"
+            >
+              <Facebook className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href={hotelData.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="w-9 h-9 rounded-full border border-on-deep-indigo/25 flex items-center justify-center text-muted-on-dark hover:text-accent-light hover:border-accent-light transition-colors duration-state-change"
+            >
+              <Instagram className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href={hotelData.social.tripadvisor}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Tripadvisor"
+              className="w-9 h-9 rounded-full border border-on-deep-indigo/25 flex items-center justify-center text-muted-on-dark hover:text-accent-light hover:border-accent-light transition-colors duration-state-change"
+            >
+              <TripadvisorIcon className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
+        <div className="lg:col-span-2 flex flex-col gap-3">
+          <h4 className="font-label text-label-md text-accent-light uppercase tracking-wider">
+            Explore
+          </h4>
+          {hotelData.quickLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="font-body text-body-md text-muted-on-dark hover:text-on-deep-indigo transition-colors duration-state-change"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+
+        <div className="lg:col-span-3 flex flex-col gap-3">
+          <h4 className="font-label text-label-md text-accent-light uppercase tracking-wider">
+            Guest Policies
+          </h4>
+          <Link
+            href="/privacy-policy"
+            className="font-body text-body-md text-muted-on-dark hover:text-on-deep-indigo transition-colors duration-state-change"
+          >
+            Privacy Policy
+          </Link>
+          <Link
+            href="/terms-and-conditions"
+            className="font-body text-body-md text-muted-on-dark hover:text-on-deep-indigo transition-colors duration-state-change"
+          >
+            Terms &amp; Conditions
+          </Link>
+          <Link
+            href="/cancellation-policy"
+            className="font-body text-body-md text-muted-on-dark hover:text-on-deep-indigo transition-colors duration-state-change"
+          >
+            Cancellation Policy (72 hrs)
+          </Link>
+          <Link
+            href="/refund-policy"
+            className="font-body text-body-md text-muted-on-dark hover:text-on-deep-indigo transition-colors duration-state-change"
+          >
+            Refund Policy ({hotelData.policies.refundTimeline})
+          </Link>
+        </div>
+
+        <div className="lg:col-span-3 flex flex-col gap-3">
+          <h4 className="font-label text-label-md text-accent-light uppercase tracking-wider">
+            Contact
+          </h4>
+          <a
+            href={hotelData.phoneHref}
+            className="font-body text-body-md text-muted-on-dark hover:text-on-deep-indigo tabular-nums transition-colors duration-state-change"
+          >
+            {hotelData.phoneDisplay}
+          </a>
+          <a
+            href={hotelData.emailHref}
+            className="font-body text-body-md text-muted-on-dark hover:text-on-deep-indigo transition-colors duration-state-change"
+          >
+            {hotelData.email}
+          </a>
+          <span className="font-body text-body-md text-muted-on-dark">
+            Check-in {hotelData.policies.checkInTime} · Check-out {hotelData.policies.checkOutTime}
+          </span>
+        </div>
+      </div>
+
+      <div className="border-t border-on-deep-indigo/15">
+        <div className="max-w-7xl mx-auto px-5 md:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 font-body text-body-md text-muted-on-dark">
+          <span>
+            &copy; {new Date().getFullYear()} {hotelData.name}, Rishikesh. All rights reserved.
+          </span>
+          <span>Muni Ki Reti · Near Janki Setu · PIN {hotelData.address.postalCode}</span>
+        </div>
+      </div>
+    </footer>
+  )
+}
