@@ -26,11 +26,34 @@ export type GalleryFilterLabel =
   | 'Reception'
   | 'Surroundings'
 
-export interface NearbyPlace {
+export type LandmarkBank = 'west-bank-muni-ki-reti' | 'east-bank-swarg-ashram'
+
+export interface LandmarkItem {
+  name: string
+  aliases?: readonly string[]
+  distance: string
+  time: string
+  driveNote?: string
+  note?: string
+  bank: LandmarkBank
+}
+
+export interface TransitHubItem {
   name: string
   distance: string
   time: string
-  iconKey: 'landmark' | 'waves' | 'mountain' | 'navigation'
+}
+
+export interface MenuDishItem {
+  name: string
+  description: string
+}
+
+export interface RooftopMenuSection {
+  id: string
+  title: string
+  subtitle: string
+  items: readonly MenuDishItem[]
 }
 
 export interface TestimonialItem {
@@ -54,20 +77,337 @@ export interface NavLinkItem {
 
 export const SITE_URL = 'https://www.hotelshivaypalace.in'
 
+export const LANDMARKS: readonly LandmarkItem[] = [
+  {
+    name: 'Shri Kailash Ashram',
+    aliases: ['Shri Kailas Ashram Brahmavidyapeetha'],
+    distance: '51 m',
+    time: '1 min walk',
+    bank: 'west-bank-muni-ki-reti',
+  },
+  {
+    name: 'Janki Setu Parking',
+    distance: '220 m',
+    time: '3 min walk',
+    bank: 'west-bank-muni-ki-reti',
+  },
+  {
+    name: 'Kailash Gate',
+    distance: '290 m',
+    time: '5 min walk',
+    bank: 'west-bank-muni-ki-reti',
+  },
+  {
+    name: 'Purnanand Ghat & Ashram',
+    aliases: ['Poornanand Ashram', 'Purnanand Ghat Ganga Aarti'],
+    distance: '350 m',
+    time: '4 min walk',
+    bank: 'west-bank-muni-ki-reti',
+  },
+  {
+    name: 'Janki Setu',
+    aliases: ['Janaki Setu', 'Janki Bridge'],
+    distance: '450 m',
+    time: '6 min walk',
+    bank: 'west-bank-muni-ki-reti',
+  },
+  {
+    name: 'GMVN Ganga Resort',
+    distance: '500 m',
+    time: '7 min walk',
+    bank: 'west-bank-muni-ki-reti',
+  },
+  {
+    name: 'Gurudwara Sri Hemkunt Sahib',
+    aliases: ['Hemkund Sahib Gurudwara Rishikesh'],
+    distance: '600 m',
+    time: '8 min walk',
+    driveNote: '650 m · 3 min drive',
+    bank: 'west-bank-muni-ki-reti',
+  },
+  {
+    name: 'Ved Niketan Ashram',
+    aliases: ['Ved Niketan Dham'],
+    distance: '800 m',
+    time: '11 min walk',
+    bank: 'east-bank-swarg-ashram',
+  },
+  {
+    name: 'Vanprastha Ashram',
+    distance: '950 m',
+    time: '13 min walk',
+    bank: 'east-bank-swarg-ashram',
+  },
+  {
+    name: 'Parmarth Niketan Ashram (Ganga Aarti)',
+    distance: '1.1 km',
+    time: '16 min walk',
+    bank: 'east-bank-swarg-ashram',
+  },
+  {
+    name: 'Beatles Ashram',
+    aliases: ['84 Kutia', 'Chaurasi Kutia'],
+    distance: '1.2 km',
+    time: '17 min walk',
+    note: 'Check current entry status before visiting',
+    bank: 'east-bank-swarg-ashram',
+  },
+  {
+    name: 'Ram Jhula',
+    distance: '1.4 km',
+    time: '19 min walk',
+    bank: 'east-bank-swarg-ashram',
+  },
+  {
+    name: 'Gita Bhawan',
+    distance: '1.5 km',
+    time: '20 min walk',
+    bank: 'east-bank-swarg-ashram',
+  },
+] as const
+
+export const TRANSIT_HUBS: readonly TransitHubItem[] = [
+  { name: 'Triveni Ghat', distance: '1.8 km', time: '8 min drive' },
+  { name: 'Rishikesh Railway Station', distance: '3.5 km', time: '16 min drive' },
+  { name: 'Dehradun Airport', distance: '19 km', time: '40 min drive' },
+] as const
+
+export const ROOFTOP_MENU_SECTIONS: readonly RooftopMenuSection[] = [
+  {
+    id: 'breakfast-parathas',
+    title: 'Morning Breakfast & Parathas',
+    subtitle: 'Served fresh from 7:00 AM with panoramic morning hill views',
+    items: [
+      {
+        name: 'Aloo & Paneer Stuffed Parathas',
+        description: 'Griddle-roasted whole-wheat parathas served with fresh curd and homemade pickle.',
+      },
+      {
+        name: 'Classic Poha & Veg Upma',
+        description: 'Light, warm morning bowls tempered with curry leaves, peanuts, and lime.',
+      },
+      {
+        name: 'Butter Toast, Jam & Vegetable Sandwich',
+        description: 'Crisp toasted bread and grilled garden-vegetable sandwiches for early travelers.',
+      },
+      {
+        name: 'Chole Bhature & Poori Sabzi',
+        description: 'Hearty North Indian breakfast favorites prepared in a 100% pure vegetarian kitchen.',
+      },
+    ],
+  },
+  {
+    id: 'chai-coffee-coolers',
+    title: 'Masala Chai, Coffee & Coolers',
+    subtitle: 'Warm brews and refreshing drinks for sunrise journaling and sunset skies',
+    items: [
+      {
+        name: 'Rishikesh Ginger Masala Chai',
+        description: 'Freshly crushed ginger, cardamom, and Assam tea simmered to order.',
+      },
+      {
+        name: 'Hot Brewed Coffee & Cold Coffee',
+        description: 'Creamy café-style hot coffee or chilled blended iced coffee.',
+      },
+      {
+        name: 'Fresh Lime Soda & Mint Cooler',
+        description: 'Cooling citrus refreshers after walks across Janki Setu and Swarg Ashram.',
+      },
+      {
+        name: 'Sweet & Salted Lassi',
+        description: 'Thick churned yogurt lassi served chilled on warm Rishikesh afternoons.',
+      },
+    ],
+  },
+  {
+    id: 'sunset-snacks-tandoor',
+    title: 'Sunset Cafe Snacks & Tandoor',
+    subtitle: 'Evening comfort plates overlooking the illuminated Janki Setu bridge',
+    items: [
+      {
+        name: 'Paneer Tikka & Veg Seekh Skewers',
+        description: 'Char-grilled cottage cheese and spiced vegetable bites served with mint chutney.',
+      },
+      {
+        name: 'Crispy Vegetable Pakoras & Fries',
+        description: 'Golden tea-time fritters and seasoned fries ideal for group rooftop evenings.',
+      },
+      {
+        name: 'Veg Hakka Noodles & Chilli Paneer',
+        description: 'Wok-tossed Indo-Chinese vegetarian favorites cooked fresh on high flame.',
+      },
+      {
+        name: 'Wood-Fired Style Veg Pizza & Creamy Pasta',
+        description: 'Stone-baked vegetarian toppings and penne in tomato-basil or white sauce.',
+      },
+    ],
+  },
+  {
+    id: 'satvik-veg-meals',
+    title: 'North Indian & Satvik Veg Meals',
+    subtitle: 'Wholesome, comforting pure-vegetarian dinners served until 11:00 PM last order',
+    items: [
+      {
+        name: 'Yellow Dal Tadka & Jeera Rice',
+        description: 'Slow-simmered lentils finished with cumin tempering and aromatic basmati rice.',
+      },
+      {
+        name: 'Kadhai Paneer & Shahi Paneer',
+        description: 'Cottage cheese simmered in spiced bell-pepper gravy or rich cashew-tomato sauce.',
+      },
+      {
+        name: 'Seasonal Mix Veg & Aloo Jeera',
+        description: 'Fresh local vegetables cooked lightly with everyday Indian spices.',
+      },
+      {
+        name: 'Deluxe Pure Veg Thali & Tandoori Roti',
+        description: 'Balanced homestyle platter with dal, paneer, seasonal sabzi, rice, salad, and warm rotis.',
+      },
+    ],
+  },
+] as const
+
+export const HOME_FAQS: readonly FaqItem[] = [
+  {
+    question: 'How far is Hotel Shivay Palace from Janki Setu and Janki Setu Parking?',
+    answer:
+      'Hotel Shivay Palace is located behind Shri Kailash Ashram (51 m) in Muni Ki Reti, just a 3-minute walk (220 m) from Janki Setu Parking and a 6-minute walk (450 m) from the Janki Setu bridge. Cars reach our hotel entrance easily without crossing pedestrian-only zones.',
+  },
+  {
+    question: 'Can guests walk to Parmarth Niketan Ganga Aarti, Gita Bhawan, and Ram Jhula?',
+    answer:
+      'Yes. Cross Janki Setu on foot directly onto the peaceful Swarg Ashram bank to reach Ved Niketan Ashram (800 m), Vanprastha Ashram (950 m), Parmarth Niketan Ganga Aarti (1.1 km, 16-minute walk), Ram Jhula (1.4 km), and Gita Bhawan (1.5 km) without traffic delays.',
+  },
+  {
+    question: 'How close is the hotel to Gurudwara Sri Hemkunt Sahib?',
+    answer:
+      'Gurudwara Sri Hemkunt Sahib (Hemkund Sahib Gurudwara Rishikesh) is on the same car-accessible Muni Ki Reti bank—about 600 m (8-minute walk) or 650 m (3-minute drive) from Hotel Shivay Palace, making our family rooms ideal for yatris and early-morning darshan.',
+  },
+  {
+    question: 'How do I reach Beatles Ashram (84 Kutia), Vanprastha, and Ved Niketan Ashram?',
+    answer:
+      'From the hotel, walk across Janki Setu (450 m) to the Swarg Ashram side. Ved Niketan Ashram is 800 m (11-minute walk), Vanprastha Ashram is 950 m (13-minute walk), and Beatles Ashram (84 Kutia / Chaurasi Kutia) is 1.2 km (17-minute walk; check current entry status before visiting).',
+  },
+  {
+    question: 'Is the Rooftop Cafe 100% Pure Vegetarian and open to non-resident guests?',
+    answer:
+      'Yes. Hotel Shivay Palace Rooftop Cafe is 100% Pure Vegetarian and welcomes both staying guests and walk-in diners daily from 7:00 AM to 11:00 PM (last order). Over 50 veg dishes are available for breakfast, sunset chai, and dinner.',
+  },
+] as const
+
+export const JANKI_SETU_FAQS: readonly FaqItem[] = [
+  {
+    question: 'How far is Hotel Shivay Palace from Janki Setu and Janki Setu Parking?',
+    answer:
+      'Hotel Shivay Palace is behind Shri Kailash Ashram (51 m) in Muni Ki Reti, a 3-minute walk (220 m) from Janki Setu Parking and a 6-minute walk (450 m) from Janki Setu. Guests arrive by car without hauling luggage over pedestrian bridges.',
+  },
+  {
+    question: 'Can cars cross Janki Setu to reach Parmarth Niketan or Swarg Ashram?',
+    answer:
+      'No. Janki Setu is a pedestrian and two-wheeler suspension bridge across the Ganga. Staying on the car-accessible Muni Ki Reti bank behind Shri Kailash Ashram lets families park near Janki Setu Parking (220 m) and walk comfortably across to Swarg Ashram without vehicle restrictions.',
+  },
+  {
+    question: 'How long does it take to walk to Parmarth Niketan, Gita Bhawan, and Ram Jhula?',
+    answer:
+      'Once you cross Janki Setu on foot (450 m from our door), Parmarth Niketan Ashram is 1.1 km (16-minute walk), Ram Jhula is 1.4 km (19-minute walk), and Gita Bhawan is 1.5 km (20-minute walk) along the riverside pedestrian path in Swarg Ashram.',
+  },
+  {
+    question: 'How do guests walk to Ved Niketan, Vanprastha Ashram, and Beatles Ashram (84 Kutia)?',
+    answer:
+      'Cross Janki Setu from Muni Ki Reti onto the Swarg Ashram walkway. Ved Niketan Ashram (Ved Niketan Dham) is 800 m (11-minute walk), Vanprastha Ashram is 950 m (13-minute walk), and Beatles Ashram (84 Kutia / Chaurasi Kutia) is 1.2 km (17-minute walk; check current entry status before visiting).',
+  },
+  {
+    question: 'Which ashrams and ghats sit on the same Muni Ki Reti side as the hotel?',
+    answer:
+      'On the car-accessible Muni Ki Reti bank, Shri Kailash Ashram is 51 m (1-minute walk), Janki Setu Parking is 220 m, Kailash Gate is 290 m (5-minute walk), Purnanand Ghat and Ashram is 350 m (4-minute walk), and GMVN Ganga Resort is 500 m (7-minute walk).',
+  },
+  {
+    question: 'What are the room tariffs, check-in timings, and dining options at the hotel?',
+    answer:
+      'Our four AC room categories start from ₹2,399 to ₹4,499 per night (indicative), with check-in at 1:00 PM and check-out at 11:00 AM. Guests enjoy 24-hour reception, free cancellation up to 72 hours prior, and our 100% Pure Veg Rooftop Cafe open 7:00 AM to 11:00 PM.',
+  },
+] as const
+
+export const HEMKUND_SAHIB_FAQS: readonly FaqItem[] = [
+  {
+    question: 'How far is Hotel Shivay Palace from Gurudwara Sri Hemkunt Sahib in Rishikesh?',
+    answer:
+      'Hotel Shivay Palace is 600 m (about an 8-minute walk) or 650 m (3-minute drive via NH-7) from Gurudwara Sri Hemkunt Sahib in Muni Ki Reti. Both properties sit on the same car-accessible west bank, making early darshan and highway departures straightforward.',
+  },
+  {
+    question: 'Is the hotel suitable for early-morning Hemkund Sahib or Char Dham departures and luggage storage?',
+    answer:
+      'Yes. Our 24-hour reception supports late arrivals and pre-dawn yatra departures, and complimentary luggage storage lets families leave extra bags safely while visiting the Gurudwara or completing onward registration. Guest parking and Janki Setu Parking (220 m) simplify vehicle staging.',
+  },
+  {
+    question: 'Is 100% pure vegetarian food available early in the morning for yatris?',
+    answer:
+      'Yes. Hotel Shivay Palace runs a 100% Pure Veg Rooftop Cafe and in-house kitchen opening daily at 7:00 AM for freshly prepared North Indian parathas, poha, masala chai, and Satvik vegetarian meals, with last dinner orders taken until 11:00 PM.',
+  },
+  {
+    question: 'Which room categories work best for families of 3 or Hemkund Sahib yatra groups?',
+    answer:
+      'Deluxe Rooms (₹2,999/night) and Premium Rooms (₹3,799/night) accommodate 2 to 3 guests with king-size beds, AC, Wi-Fi, and 24/7 hot water for elders and families. Standard Rooms (₹2,399/night) offer clean budget stopovers, and multi-room group bookings are arranged directly on WhatsApp.',
+  },
+  {
+    question: 'How far is Hotel Shivay Palace from Rishikesh Railway Station and Dehradun Airport?',
+    answer:
+      'Rishikesh Railway Station is 3.5 km (about a 16-minute drive) and Dehradun Airport (Jolly Grant) is 19 km (about a 40-minute drive) from Hotel Shivay Palace in Muni Ki Reti. Triveni Ghat is 1.8 km (8-minute drive) away on the same river bank.',
+  },
+] as const
+
+export const TRAVEL_GUIDE_FAQS: readonly FaqItem[] = [
+  {
+    question: 'Can cars cross Janki Setu to reach Parmarth Niketan or Swarg Ashram?',
+    answer:
+      'No. Janki Setu is restricted to pedestrians and two-wheelers across the Ganga. Four-wheelers park on the car-accessible Muni Ki Reti bank—such as at Janki Setu Parking (220 m from Hotel Shivay Palace)—and visitors walk straight over the bridge into Swarg Ashram.',
+  },
+  {
+    question: 'What time does evening Ganga Aarti happen at Parmarth Niketan and Purnanand Ghat?',
+    answer:
+      'Evening Ganga Aarti is held daily around sunset, typically between 5:30 PM and 6:30 PM depending on the season. Arriving 30 to 45 minutes early helps secure riverside steps. Purnanand Ghat is a 4-minute walk (350 m) on Muni Ki Reti, while Parmarth Niketan is 1.1 km across Janki Setu.',
+  },
+  {
+    question: 'Is Beatles Ashram (84 Kutia) open and how long does it take to walk there?',
+    answer:
+      'Beatles Ashram (84 Kutia / Chaurasi Kutia) lies inside Rajaji Tiger Reserve forest boundaries on the Swarg Ashram bank, 1.2 km (about a 17-minute walk) from Hotel Shivay Palace via Janki Setu. Because forest department access policies vary periodically, check current entry status before visiting.',
+  },
+  {
+    question: 'Should I stay in Muni Ki Reti near Janki Setu or in Tapovan?',
+    answer:
+      'Choose Muni Ki Reti near Janki Setu if you want car-accessible arrival without steep highway bottlenecks plus flat walking access to Parmarth Niketan, Gita Bhawan, Ram Jhula, and Gurudwara Sri Hemkunt Sahib. Tapovan suits travelers prioritizing Laxman Jhula cafes or adventure-rafting pickup zones further up NH-7.',
+  },
+  {
+    question: 'Where can travelers eat 100% pure vegetarian food near Janki Setu after Ganga Aarti?',
+    answer:
+      'Hotel Shivay Palace operates a 100% Pure Veg Rooftop Cafe behind Shri Kailash Ashram (220 m from Janki Setu Parking). Walk-in guests and hotel residents can enjoy breakfast from 7:00 AM, evening masala chai, and North Indian Satvik dinners until 11:00 PM last order.',
+  },
+] as const
+
 export const hotelData = {
   name: 'Hotel Shivay Palace',
-  shortTagline: 'Three-Star Boutique Hotel in Rishikesh',
+  shortTagline: '3-Star Hotel Near Janki Setu & Parmarth Niketan, Rishikesh',
   description:
-    'Experience three-star comfort with our signature rooftop cafe at Hotel Shivay Palace, Rishikesh. Perfect for families, couples, and spiritual seekers.',
+    'Car-accessible 3-star boutique hotel in Muni Ki Reti near Janki Setu Parking (220 m) with AC rooms from ₹2,399, a 100% Pure Veg Rooftop Cafe, and easy walking access across Janki Setu to Parmarth Niketan and Swarg Ashram.',
   phoneDisplay: '+91 80066 17733',
   phoneHref: 'tel:+918006617733',
   whatsappBaseUrl: 'https://wa.me/918006617733',
   whatsappHref:
     'https://wa.me/918006617733?text=Hi%2C%20I%20would%20like%20to%20make%20a%20booking%20at%20Hotel%20Shivay%20Palace',
   whatsappCafeHref:
-    'https://wa.me/918006617733?text=Hi%2C%20I%20would%20like%20to%20reserve%20a%20table%20at%20Hotel%20Shivay%20Palace%20Rooftop%20Cafe%20(Source%3A%20Rooftop%20Cafe%20Page)',
+    'https://wa.me/918006617733?text=Hi%2C%20I%20would%20like%20to%20reserve%20a%20table%20or%20request%20today%27s%20menu%20at%20Hotel%20Shivay%20Palace%20Pure%20Veg%20Rooftop%20Cafe',
+  whatsappJankiSetuHref:
+    'https://wa.me/918006617733?text=Hi%2C%20I%20would%20like%20to%20enquire%20about%20a%20stay%20at%20Hotel%20Shivay%20Palace%20near%20Janki%20Setu%2C%20Rishikesh',
+  whatsappYatraGroupHref:
+    'https://wa.me/918006617733?text=Hi%2C%20I%20would%20like%20to%20enquire%20for%20a%20family%20or%20group%20Hemkund%20Sahib%20%2F%20yatra%20stay%20near%20Gurudwara%20Sri%20Hemkunt%20Sahib%2C%20Rishikesh',
   email: 'palacehotelshivay@gmail.com',
   emailHref: 'mailto:palacehotelshivay@gmail.com',
+  rating: {
+    ratingValue: 4.7,
+    reviewCount: 102,
+    bestRating: 5,
+    ratingSource: 'Google',
+  },
   address: {
     streetAddress: 'behind Shri Kailash Aashram, near Janki Setu, Muni Ki Reti',
     addressLocality: 'Rishikesh',
@@ -84,9 +424,16 @@ export const hotelData = {
     latitude: 30.1168167,
     longitude: 78.3043678,
   },
-  googleMapsUrl: 'https://maps.app.goo.gl/ZeNcWrXUKYNx6DXw7',
+  googleMapsUrl: 'https://www.google.com/maps?cid=16515237498861156702',
   googleMapsEmbedUrl:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3451.209550484328!2d78.3043678!3d30.1168167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3909176240e3fcb7%3A0xe531e900f4d4795e!2sHotel%20Shivay%20Palace!5e0!3m2!1sen!2sin!4v1797516448093!5m2!1sen!2sin',
+  entitySameAs: [
+    'https://www.google.com/maps?cid=16515237498861156702',
+    'https://www.booking.com/hotel/in/shivay-palace-rishikesh.html',
+    'https://www.agoda.com/en-in/hotel-shivay-palace/hotel/rishikesh-in.html',
+    'https://www.makemytrip.com/hotels/hotel-details/?hotelId=202604260226284584&city=CTXRI&country=IN',
+    'https://www.goibibo.com/hotels/hotel-details/?giHotelId=202604260226284584&cityCode=CTXRI',
+  ] as const,
   social: {
     facebook: 'https://www.facebook.com/people/Hotel-Shivay-Palace/61576410223206/',
     instagram: 'https://www.instagram.com/hotelshivaypalacerishikesh',
@@ -127,7 +474,8 @@ export const hotelData = {
   heroImage: '/images/hero-rishikesh-panorama.jpg',
   aboutImage: '/images/about-lobby-reception.jpg',
   cafe: {
-    name: 'Hotel Shivay Palace Rooftop Cafe',
+    name: 'Hotel Shivay Palace Pure Veg Rooftop Cafe',
+    isPureVeg: true,
     dayImage: '/images/08-gallery-restaurant.jpg',
     backgroundImage: '/images/10-gallery-rooftop-cafe.jpg',
     opensDisplay: '7:00 AM',
@@ -135,27 +483,28 @@ export const hotelData = {
     opensSchema: '07:00',
     closesSchema: '23:00',
     menuItemsCount: '50+',
-    guestRatingDisplay: '4.8',
+    guestRatingDisplay: '4.7',
+    servesCuisine: ['North Indian', 'Himalayan', 'Continental', 'Pure Vegetarian Cafe'] as const,
     cuisineHighlights: [
       {
         title: 'Morning Chai & Breakfast',
         description:
-          'Start early from 7:00 AM with hot masala chai, coffee, and freshly prepared breakfast overlooking the Rishikesh hills.',
+          'Start early from 7:00 AM with ginger masala chai, coffee, and freshly prepared pure-veg breakfast overlooking the Rishikesh hills.',
       },
       {
-        title: 'Local Himalayan Cuisine',
+        title: 'Local Himalayan & Satvik Veg',
         description:
-          'Wholesome regional dishes crafted with fresh local ingredients for travelers, families, and spiritual seekers.',
+          'Wholesome 100% pure vegetarian regional dishes crafted with fresh local ingredients for families, pilgrims, and yoga travelers.',
       },
       {
-        title: 'All-Day & International Favorites',
+        title: 'All-Day Cafe Favorites',
         description:
-          'Over 50 menu items ranging from comfort snacks and beverages to multi-cuisine evening meals.',
+          'Over 50 pure vegetarian menu items ranging from snacks, sandwiches, pasta, and beverages to comfort meals.',
       },
       {
         title: 'Sunset & Starlit Dining',
         description:
-          'Uninterrupted views of the Himalayas and Ganges valley with soft music and open-air seating until 11:00 PM last order.',
+          'Open-air and glass-walled seating overlooking the Himalayan foothills and illuminated Janki Setu bridge until 11:00 PM last order.',
       },
     ],
   },
@@ -164,7 +513,7 @@ export const hotelData = {
       slug: 'standard-room',
       name: 'Standard Room',
       description:
-        'Comfortable and affordable, perfect for budget-conscious travelers seeking quality accommodation.',
+        'Comfortable and affordable, perfect for budget-conscious and solo travelers seeking quality accommodation.',
       image: '/images/04-room-standard.jpg',
       features: [
         'Queen-size bed',
@@ -185,7 +534,7 @@ export const hotelData = {
       slug: 'deluxe-room',
       name: 'Deluxe Room',
       description:
-        'Spacious interiors with premium bedding and enhanced amenities for a superior stay experience.',
+        'Spacious interiors with premium bedding and enhanced amenities for families and small groups.',
       image: '/images/05-room-deluxe.jpg',
       features: [
         'King-size bed',
@@ -206,7 +555,7 @@ export const hotelData = {
       slug: 'premium-room',
       name: 'Premium Room',
       description:
-        'Elegantly designed with modern decor, ideal for couples and business travelers seeking luxury.',
+        'Elegantly designed with modern decor, ideal for couples and longer spiritual or remote-work stays.',
       image: '/images/06-room-premium.jpg',
       features: [
         'King-size bed',
@@ -227,7 +576,7 @@ export const hotelData = {
       slug: 'premium-with-window',
       name: 'Premium with Window',
       description:
-        'Our finest accommodation featuring large windows with breathtaking views of Rishikesh.',
+        'Our finest accommodation featuring large windows with bright natural light and Rishikesh views.',
       image: '/images/07-room-premium-window.jpg',
       features: [
         'King-size bed',
@@ -274,7 +623,7 @@ export const hotelData = {
     },
     {
       src: '/images/08-gallery-restaurant.jpg',
-      alt: 'Rooftop Cafe Daytime Mountain View overlooking Rishikesh hills at Hotel Shivay Palace',
+      alt: 'Pure Veg Rooftop Cafe Daytime Mountain View overlooking Rishikesh hills at Hotel Shivay Palace',
       category: 'Rooftop Cafe',
     },
     {
@@ -284,7 +633,7 @@ export const hotelData = {
     },
     {
       src: '/images/10-gallery-rooftop-cafe.jpg',
-      alt: 'Starlit Rooftop Cafe Evening Dining overlooking illuminated Janki Setu bridge',
+      alt: 'Starlit Pure Veg Rooftop Cafe Evening Dining overlooking illuminated Janki Setu bridge',
       category: 'Rooftop Cafe',
     },
     {
@@ -304,7 +653,7 @@ export const hotelData = {
     },
     {
       src: '/images/13-gallery-cafe-interior.jpg',
-      alt: 'Warm Ambient Rooftop Cafe Interior seating at Hotel Shivay Palace, Rishikesh',
+      alt: 'Warm Ambient Pure Veg Rooftop Cafe Interior seating at Hotel Shivay Palace, Rishikesh',
       category: 'Rooftop Cafe',
     },
     {
@@ -323,16 +672,6 @@ export const hotelData = {
       category: 'Surroundings',
     },
   ] satisfies GalleryImage[],
-  nearbyPlaces: [
-    { name: 'Laxman Jhula', distance: '3.6 km', time: '13 min drive', iconKey: 'landmark' },
-    { name: 'Ram Jhula', distance: '1.2 km', time: '4 min drive', iconKey: 'landmark' },
-    { name: 'Janki Setu', distance: '150 m', time: '2 min walk', iconKey: 'landmark' },
-    { name: 'Parmarth Niketan', distance: '500 m', time: '6 min walk', iconKey: 'waves' },
-    { name: 'Triveni Ghat', distance: '1.8 km', time: '8 min drive', iconKey: 'waves' },
-    { name: 'Beatles Ashram', distance: '1.2 km', time: '15 min drive', iconKey: 'mountain' },
-    { name: 'Rishikesh Railway Station', distance: '3.5 km', time: '16 min drive', iconKey: 'navigation' },
-    { name: 'Dehradun Airport', distance: '19 km', time: '40 min drive', iconKey: 'navigation' },
-  ] satisfies NearbyPlace[],
   testimonials: [
     {
       name: 'Priya Sharma',
@@ -366,9 +705,9 @@ export const hotelData = {
         'Standard check-in starts at 1:00 PM and check-out is by 11:00 AM. Our 24-hour reception assists with luggage storage if you arrive early or depart later.',
     },
     {
-      question: 'How close is the hotel to Janki Setu and Parmarth Niketan?',
+      question: 'How close is the hotel to Janki Setu, Janki Setu Parking, and Parmarth Niketan?',
       answer:
-        'Hotel Shivay Palace is located behind Shri Kailash Aashram in Muni Ki Reti, roughly 150 meters (a 2-minute walk) from Janki Setu and 500 meters (a 6-minute walk) from Parmarth Niketan.',
+        'Hotel Shivay Palace sits behind Shri Kailash Ashram (51 m) in Muni Ki Reti, 220 m (3-minute walk) from Janki Setu Parking and 450 m (6-minute walk) from Janki Setu bridge. Crossing Janki Setu on foot brings you to Parmarth Niketan (1.1 km, 16-minute walk).',
     },
     {
       question: 'What room types and tariffs are available?',
@@ -388,24 +727,24 @@ export const hotelData = {
   ] satisfies readonly FaqItem[],
   cafeFaqs: [
     {
+      question: 'Is Hotel Shivay Palace Rooftop Cafe 100% pure vegetarian?',
+      answer:
+        'Yes, our rooftop cafe operates a 100% pure vegetarian kitchen serving North Indian, Himalayan, Satvik, and Continental dishes with zero non-vegetarian items.',
+    },
+    {
       question: 'What are the opening hours for the Rooftop Cafe?',
       answer:
-        'The Rooftop Cafe opens daily at 7:00 AM, with last orders taken at 11:00 PM.',
+        'The Pure Veg Rooftop Cafe opens daily at 7:00 AM for morning chai and breakfast, with last orders taken at 11:00 PM.',
     },
     {
-      question: 'Can non-resident guests visit the Rooftop Cafe?',
+      question: 'Can non-resident guests visit after Ganga Aarti at Parmarth Niketan?',
       answer:
-        'Yes, visitors exploring Janki Setu, Muni Ki Reti, and nearby ashrams are welcome. You can reserve a table directly via WhatsApp on +91 80066 17733.',
+        'Yes, walk-in diners exploring Janki Setu, Muni Ki Reti, Parmarth Niketan, and Gita Bhawan are always welcome. You can reserve a table via WhatsApp on +91 80066 17733.',
     },
     {
-      question: 'What kind of food is served at the Rooftop Cafe?',
+      question: 'How far is the Rooftop Cafe from Janki Setu Parking and Swarg Ashram?',
       answer:
-        'The cafe offers over 50 menu items spanning fresh local Himalayan cuisine, morning chai and breakfast, snacks, and international favorites.',
-    },
-    {
-      question: 'Does the Rooftop Cafe offer mountain and Ganga views?',
-      answer:
-        'Yes, perched atop Hotel Shivay Palace, the rooftop terrace provides panoramic views of the surrounding Himalayan foothills and the Ganges valley.',
+        'We are a 3-minute walk (220 m) from Janki Setu Parking and a 6-minute walk (450 m) from the Janki Setu bridge, connecting directly to Swarg Ashram, Parmarth Niketan, and Gita Bhawan.',
     },
   ] satisfies readonly FaqItem[],
 } as const

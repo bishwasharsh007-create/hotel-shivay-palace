@@ -24,6 +24,24 @@ const sitemap = (): MetadataRoute.Sitemap => {
       priority: 0.9,
     },
     {
+      url: `${SITE_URL}/stay-near-janki-setu`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${SITE_URL}/stay-near-hemkund-sahib-gurudwara`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${SITE_URL}/rishikesh-travel-guide`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
       url: `${SITE_URL}/gallery`,
       lastModified,
       changeFrequency: 'monthly',

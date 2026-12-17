@@ -1,4 +1,10 @@
-import { SITE_URL, hotelData, type FaqItem } from '@/data/hotel'
+import {
+  SITE_URL,
+  HOME_FAQS,
+  ROOFTOP_MENU_SECTIONS,
+  hotelData,
+  type FaqItem,
+} from '@/data/hotel'
 
 interface SchemaGraph {
   '@context': 'https://schema.org'
@@ -9,6 +15,9 @@ export interface BreadcrumbItem {
   name: string
   path: string
 }
+
+const toAbsoluteUrl = (path: string): string =>
+  path.startsWith('http') ? path : `${SITE_URL}${path}`
 
 const postalAddress = {
   '@type': 'PostalAddress',
@@ -25,12 +34,16 @@ const geoCoordinates = {
   longitude: hotelData.geo.longitude,
 }
 
-const toAbsoluteUrl = (path: string): string =>
-  path.startsWith('http') ? path : `${SITE_URL}${path}`
-
 const hotelId = `${SITE_URL}/#hotel`
 const restaurantId = `${SITE_URL}/#rooftop-cafe`
 const websiteId = `${SITE_URL}/#website`
+
+const buildAggregateRating = (): Record<string, unknown> => ({
+  '@type': 'AggregateRating',
+  ratingValue: hotelData.rating.ratingValue,
+  reviewCount: hotelData.rating.reviewCount,
+  bestRating: hotelData.rating.bestRating,
+})
 
 const buildRoomOffers = (): Array<Record<string, unknown>> =>
   hotelData.rooms.map((room) => ({
@@ -49,17 +62,36 @@ const buildRoomOffers = (): Array<Record<string, unknown>> =>
     },
   }))
 
+const buildMenuEntity = (): Record<string, unknown> => ({
+  '@type': 'Menu',
+  name: `${hotelData.cafe.name} Menu`,
+  description:
+    '100% Pure Vegetarian rooftop cafe menu featuring morning breakfast, masala chai, sunset snacks, and North Indian & Satvik veg meals.',
+  hasMenuSection: ROOFTOP_MENU_SECTIONS.map((section) => ({
+    '@type': 'MenuSection',
+    name: section.title,
+    description: section.subtitle,
+    hasMenuItem: section.items.map((dish) => ({
+      '@type': 'MenuItem',
+      name: dish.name,
+      description: dish.description,
+      suitableForDiet: 'https://schema.org/VegetarianDiet',
+    })),
+  })),
+})
+
 const buildRestaurantEntity = (url: string): Record<string, unknown> => ({
   '@type': 'Restaurant',
   '@id': restaurantId,
   name: hotelData.cafe.name,
   description:
-    'Signature rooftop cafe at Hotel Shivay Palace offering Himalayan views, Ganges valley vistas, and multi-cuisine dining in Rishikesh.',
+    '100% Pure Vegetarian signature rooftop cafe at Hotel Shivay Palace offering Himalayan views, illuminated Janki Setu vistas, and fresh veg meals in Muni Ki Reti, Rishikesh.',
   url,
   telephone: hotelData.phoneDisplay,
   email: hotelData.email,
   image: toAbsoluteUrl(hotelData.cafe.backgroundImage),
-  servesCuisine: ['Indian', 'Himalayan', 'International'],
+  hasMap: hotelData.googleMapsUrl,
+  servesCuisine: [...hotelData.cafe.servesCuisine],
   address: postalAddress,
   geo: geoCoordinates,
   containedInPlace: {
@@ -81,6 +113,40 @@ const buildRestaurantEntity = (url: string): Record<string, unknown> => ({
       closes: hotelData.cafe.closesSchema,
     },
   ],
+  hasMenu: buildMenuEntity(),
+})
+
+const buildHotelEntity = (url: string): Record<string, unknown> => ({
+  '@type': 'Hotel',
+  '@id': hotelId,
+  name: hotelData.name,
+  description: hotelData.description,
+  url,
+  telephone: hotelData.phoneDisplay,
+  email: hotelData.email,
+  logo: toAbsoluteUrl(hotelData.logoPath),
+  image: toAbsoluteUrl(hotelData.heroImage),
+  priceRange: '₹2,399 - ₹4,499',
+  checkinTime: '13:00',
+  checkoutTime: '11:00',
+  starRating: {
+    '@type': 'Rating',
+    ratingValue: '3',
+  },
+  aggregateRating: buildAggregateRating(),
+  address: postalAddress,
+  geo: geoCoordinates,
+  hasMap: hotelData.googleMapsUrl,
+  containsPlace: {
+    '@id': restaurantId,
+  },
+  amenityFeature: hotelData.amenityNames.map((amenity) => ({
+    '@type': 'LocationFeatureSpecification',
+    name: amenity,
+    value: true,
+  })),
+  makesOffer: buildRoomOffers(),
+  sameAs: [...hotelData.entitySameAs, hotelData.social.facebook, hotelData.social.instagram, hotelData.social.tripadvisor],
 })
 
 export const buildBreadcrumbEntity = (
@@ -109,10 +175,6 @@ export const buildFaqEntity = (
   })),
 })
 
-/**
- * Homepage JSON-LD graph. AggregateRating/Review markup is intentionally omitted
- * until verified against live Google Business Profile records.
- */
 export const buildHotelSchemaGraph = (): SchemaGraph => ({
   '@context': 'https://schema.org',
   '@graph': [
@@ -121,40 +183,12 @@ export const buildHotelSchemaGraph = (): SchemaGraph => ({
       '@id': websiteId,
       name: hotelData.name,
       url: SITE_URL,
+      publisher: { '@id': hotelId },
+      about: { '@id': hotelId },
     },
-    {
-      '@type': 'Hotel',
-      '@id': hotelId,
-      name: hotelData.name,
-      description: hotelData.description,
-      url: SITE_URL,
-      telephone: hotelData.phoneDisplay,
-      email: hotelData.email,
-      logo: toAbsoluteUrl(hotelData.logoPath),
-      image: toAbsoluteUrl(hotelData.heroImage),
-      priceRange: '₹2,399 - ₹4,499',
-      checkinTime: '13:00:00+05:30',
-      checkoutTime: '11:00:00+05:30',
-      starRating: {
-        '@type': 'Rating',
-        ratingValue: '3',
-      },
-      address: postalAddress,
-      geo: geoCoordinates,
-      hasMap: hotelData.googleMapsUrl,
-      amenityFeature: hotelData.amenityNames.map((amenity) => ({
-        '@type': 'LocationFeatureSpecification',
-        name: amenity,
-        value: true,
-      })),
-      makesOffer: buildRoomOffers(),
-      sameAs: [
-        hotelData.social.facebook,
-        hotelData.social.instagram,
-        hotelData.social.tripadvisor,
-      ],
-    },
-    buildRestaurantEntity(`${SITE_URL}/#cafe`),
+    buildHotelEntity(SITE_URL),
+    buildRestaurantEntity(`${SITE_URL}/rooftop-cafe`),
+    buildFaqEntity(HOME_FAQS),
   ],
 })
 
@@ -165,18 +199,7 @@ export const buildRoomsPageSchema = (): SchemaGraph => ({
       { name: 'Home', path: '/' },
       { name: 'Rooms', path: '/rooms' },
     ]),
-    {
-      '@type': 'Hotel',
-      '@id': hotelId,
-      name: hotelData.name,
-      url: `${SITE_URL}/rooms`,
-      telephone: hotelData.phoneDisplay,
-      address: postalAddress,
-      geo: geoCoordinates,
-      checkinTime: '13:00:00+05:30',
-      checkoutTime: '11:00:00+05:30',
-      makesOffer: buildRoomOffers(),
-    },
+    buildHotelEntity(`${SITE_URL}/rooms`),
     buildFaqEntity(hotelData.roomFaqs),
   ],
 })
@@ -238,6 +261,87 @@ export const buildContactPageSchema = (): SchemaGraph => ({
     },
   ],
 })
+
+export const buildLocalStayPageSchema = ({
+  title,
+  path,
+  description,
+  breadcrumbName,
+  faqs,
+}: {
+  title: string
+  path: string
+  description: string
+  breadcrumbName: string
+  faqs: readonly FaqItem[]
+}): SchemaGraph => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    buildBreadcrumbEntity([
+      { name: 'Home', path: '/' },
+      { name: breadcrumbName, path },
+    ]),
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}${path}#webpage`,
+      name: title,
+      description,
+      url: `${SITE_URL}${path}`,
+      isPartOf: { '@id': websiteId },
+      about: { '@id': hotelId },
+      mainEntity: { '@id': hotelId },
+    },
+    buildHotelEntity(`${SITE_URL}${path}`),
+    buildFaqEntity(faqs),
+  ],
+})
+
+export const buildTravelGuidePageSchema = ({
+  title,
+  path,
+  description,
+  faqs,
+}: {
+  title: string
+  path: string
+  description: string
+  faqs: readonly FaqItem[]
+}): SchemaGraph => {
+  const pageUrl = `${SITE_URL}${path}`
+  const webpageId = `${pageUrl}#webpage`
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildBreadcrumbEntity([
+        { name: 'Home', path: '/' },
+        { name: 'Rishikesh Travel Guide', path },
+      ]),
+      {
+        '@type': 'WebPage',
+        '@id': webpageId,
+        name: title,
+        description,
+        url: pageUrl,
+        isPartOf: { '@id': websiteId },
+        about: { '@id': hotelId },
+      },
+      {
+        '@type': 'Article',
+        '@id': `${pageUrl}#article`,
+        headline: title,
+        description,
+        datePublished: '2026-12-17',
+        dateModified: '2026-12-17',
+        author: { '@id': hotelId },
+        publisher: { '@id': hotelId },
+        mainEntityOfPage: { '@id': webpageId },
+        about: { '@id': hotelId },
+      },
+      buildFaqEntity(faqs),
+    ],
+  }
+}
 
 export const buildPolicyPageSchema = (
   title: string,

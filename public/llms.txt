@@ -1,53 +1,20 @@
 # Hotel Shivay Palace
 
-> Boutique three-star hotel with a signature rooftop cafe near Janki Setu in Rishikesh, Uttarakhand, India.
+> Car-accessible 3-star boutique hotel and 100% Pure Vegetarian Rooftop Cafe behind Shri Kailash Aashram (51 m), near Janki Setu Parking (220 m) and Janki Setu (450 m) in Muni Ki Reti, Rishikesh, Uttarakhand 249137, India. Rated 4.7/5 across 102 Google reviews.
 
-## Property Overview
-- **Name:** Hotel Shivay Palace
-- **Category:** Three-Star Boutique Hotel & Rooftop Cafe
-- **Website:** https://www.hotelshivaypalace.in
-- **Address:** Hotel Shivay Palace, behind Shri Kailash Aashram, near Janki Setu, Muni Ki Reti, Rishikesh, Uttarakhand 249137, India
-- **Coordinates:** 30.1168167, 78.3043678
-- **Google Maps:** https://maps.app.goo.gl/ZeNcWrXUKYNx6DXw7
+For complete structured facts, room specifications, 100% Pure Veg menu categories, the full 13-landmark West Bank vs. East Bank spatial matrix, entity aliases, and traveler-fit summaries, see:
+https://www.hotelshivaypalace.in/llms-full.txt
 
-## Key Site Pages
-- [Home](https://www.hotelshivaypalace.in) — Property overview, highlights, rooms, rooftop cafe, gallery, location, and booking enquiry.
-- [Rooms & Tariffs](https://www.hotelshivaypalace.in/rooms) — Room categories, side-by-side comparison, house rules, and FAQs.
-- [Rooftop Cafe](https://www.hotelshivaypalace.in/rooftop-cafe) — Open-air Himalayan & Ganges view dining, hours, menu highlights, and table reservations.
-- [Photo Gallery](https://www.hotelshivaypalace.in/gallery) — Filterable photo tour of rooms, rooftop cafe, reception, and Rishikesh surroundings.
-- [Contact & Directions](https://www.hotelshivaypalace.in/contact) — Direct booking enquiry form, WhatsApp/call links, address, and landmark distances.
-- Policies: [Privacy Policy](https://www.hotelshivaypalace.in/privacy-policy), [Terms & Conditions](https://www.hotelshivaypalace.in/terms-and-conditions), [Cancellation Policy](https://www.hotelshivaypalace.in/cancellation-policy), [Refund Policy](https://www.hotelshivaypalace.in/refund-policy).
-
-## Direct Booking & Contact
-- **Phone:** +91 80066 17733
-- **WhatsApp:** https://wa.me/918006617733
-- **Email:** palacehotelshivay@gmail.com
-- **Reception:** Open 24x7
-- **Check-in / Check-out:** 1:00 PM check-in | 11:00 AM check-out
-- **Cancellation & Refunds:** Free cancellation up to 72 hours prior to check-in; eligible refunds processed in 7–10 business days.
-
-## Room Categories & Indicative Tariffs
-- **Standard Room** — ₹2,399 / night (2 Guests): Queen-size bed, Free Wi-Fi, LED TV, Attached bathroom, Daily housekeeping.
-- **Deluxe Room** — ₹2,999 / night (2-3 Guests): King-size bed, Free Wi-Fi, 32" LED TV, Hot water 24/7, Room service.
-- **Premium Room** — ₹3,799 / night (2-3 Guests): King-size bed, High-speed Wi-Fi, 42" Smart TV, Mini refrigerator, Seating area.
-- **Premium with Window** — ₹4,499 / night (2 Guests): King-size bed, Mountain/city view, Premium amenities, Work desk, Tea/coffee maker.
-
-*Prices are indicative and may vary based on season and availability.*
-
-## Rooftop Cafe
-- **Hours:** Opens daily at 7:00 AM | Last order at 11:00 PM
-- **Menu:** 50+ items (local Himalayan cuisine, breakfast, chai/coffee, and international favorites)
-- **Highlights:** Panoramic Himalayan and Ganges valley views, sunset dining, open to hotel guests and walk-in diners.
-
-## Key Amenities
-Rooftop Cafe, Parking Facility, In-Room Service, Free High-Speed Wi-Fi, Air Conditioning, Hot Water 24/7, 24/7 Security (CCTV), 24-Hour Reception, Daily Housekeeping, Smart LED TV, Luggage Storage, Travel Assistance.
-
-## Nearby Landmarks & Distances
-- Janki Setu: 150 m (2 min walk)
-- Parmarth Niketan: 500 m (6 min walk)
-- Ram Jhula: 1.2 km (4 min drive)
-- Beatles Ashram: 1.2 km (15 min drive)
-- Triveni Ghat: 1.8 km (8 min drive)
-- Rishikesh Railway Station: 3.5 km (16 min drive)
-- Laxman Jhula: 3.6 km (13 min drive)
-- Dehradun Airport: 19 km (40 min drive)
+## Site Directory (12 Indexable Routes)
+- [Home](https://www.hotelshivaypalace.in/) — Property overview, West Bank vs. East Bank USP, rooms, 100% Pure Veg Rooftop Cafe, amenities, gallery, location map, and direct booking form.
+- [Rooms & Tariffs](https://www.hotelshivaypalace.in/rooms) — Four AC room categories (₹2,399–₹4,499 indicative/night), bed specs, guest capacities, and side-by-side comparison.
+- [100% Pure Veg Rooftop Cafe](https://www.hotelshivaypalace.in/rooftop-cafe) — Open-air vegetarian kitchen (7:00 AM–11:00 PM last order, 50+ veg items), menu highlights, and table reservation via WhatsApp.
+- [Stay Near Janki Setu](https://www.hotelshivaypalace.in/stay-near-janki-setu) — Landmark hub covering same-bank Muni Ki Reti car access and pedestrian walks across Janki Setu to Swarg Ashram and Parmarth Niketan.
+- [Stay Near Hemkund Sahib Gurudwara](https://www.hotelshivaypalace.in/stay-near-hemkund-sahib-gurudwara) — Yatra and family NH-7 overnight stopover 600 m (8-min walk / 3-min drive) from Gurudwara Sri Hemkunt Sahib.
+- [Rishikesh Travel Guide](https://www.hotelshivaypalace.in/rishikesh-travel-guide) — Answer-first visitor guide on Janki Setu parking rules, Parmarth Niketan vs. Purnanand Ghat Ganga Aarti, Swarg Ashram walking loop, Tapovan vs. Muni Ki Reti, and a 2-day itinerary.
+- [Photo Gallery](https://www.hotelshivaypalace.in/gallery) — Real property photos of rooms, 100% Pure Veg Rooftop Cafe, reception lobby, and Muni Ki Reti surroundings.
+- [Contact & Directions](https://www.hotelshivaypalace.in/contact) — Direct booking enquiry form, +91 80066 17733 phone/WhatsApp support, Google Maps embed, and landmark distances.
+- [Privacy Policy](https://www.hotelshivaypalace.in/privacy-policy) — Guest enquiry data and privacy practices.
+- [Terms & Conditions](https://www.hotelshivaypalace.in/terms-and-conditions) — House rules, ID requirements, and reservation terms.
+- [Cancellation Policy](https://www.hotelshivaypalace.in/cancellation-policy) — Free cancellation up to 72 hours prior to check-in.
+- [Refund Policy](https://www.hotelshivaypalace.in/refund-policy) — Eligible booking refunds processed within 7–10 business days.

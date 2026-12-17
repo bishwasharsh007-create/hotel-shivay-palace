@@ -21,7 +21,7 @@ export const Footer = (): ReactElement => {
   return (
     <footer className="bg-deep-indigo text-on-deep-indigo border-t border-on-deep-indigo/15">
       <div className="max-w-7xl mx-auto px-5 md:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-4 flex flex-col gap-4">
+        <div className="lg:col-span-3 flex flex-col gap-4">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-full bg-surface-elevated overflow-hidden flex items-center justify-center shrink-0">
               <Image
@@ -37,8 +37,8 @@ export const Footer = (): ReactElement => {
             </span>
           </div>
           <p className="font-body text-body-md text-muted-on-dark text-pretty">
-            Three-Star Boutique Hotel &amp; Signature Rooftop Cafe in Muni Ki Reti, Rishikesh.
-            150 m from Janki Setu.
+            Three-Star Boutique Hotel &amp; 100% Pure Veg Rooftop Cafe in Muni Ki Reti, Rishikesh.
+            450 m from Janki Setu (3-min walk to Janki Setu Parking).
           </p>
           <div className="flex items-center gap-3 pt-1">
             <a
@@ -86,7 +86,31 @@ export const Footer = (): ReactElement => {
           ))}
         </div>
 
-        <div className="lg:col-span-3 flex flex-col gap-3">
+        <div className="lg:col-span-2 flex flex-col gap-3">
+          <h4 className="font-label text-label-md text-accent-light uppercase tracking-wider">
+            Local Guides
+          </h4>
+          <Link
+            href="/stay-near-janki-setu"
+            className="font-body text-body-md text-muted-on-dark hover:text-on-deep-indigo transition-colors duration-state-change"
+          >
+            Stay Near Janki Setu
+          </Link>
+          <Link
+            href="/stay-near-hemkund-sahib-gurudwara"
+            className="font-body text-body-md text-muted-on-dark hover:text-on-deep-indigo transition-colors duration-state-change"
+          >
+            Near Hemkund Sahib Gurudwara
+          </Link>
+          <Link
+            href="/rishikesh-travel-guide"
+            className="font-body text-body-md text-muted-on-dark hover:text-on-deep-indigo transition-colors duration-state-change"
+          >
+            Rishikesh Travel Guide
+          </Link>
+        </div>
+
+        <div className="lg:col-span-2 flex flex-col gap-3">
           <h4 className="font-label text-label-md text-accent-light uppercase tracking-wider">
             Guest Policies
           </h4>

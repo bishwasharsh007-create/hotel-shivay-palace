@@ -19,7 +19,7 @@ export const Testimonials = (): ReactElement => {
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-deep-indigo border border-accent-light/40 self-start md:self-auto shrink-0">
             <Star className="w-4 h-4 text-accent-light fill-current" aria-hidden="true" />
             <span className="font-title text-title-md text-on-primary tabular-nums">
-              {hotelData.cafe.guestRatingDisplay} / 5 Google Rating
+              {hotelData.rating.ratingValue} / {hotelData.rating.bestRating} Google Rating ({hotelData.rating.reviewCount} Reviews)
             </span>
           </div>
         </div>

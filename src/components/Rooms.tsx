@@ -8,6 +8,7 @@ import { hotelData } from '@/data/hotel'
 export interface RoomsProps {
   enquireTarget?: 'home' | 'contact'
   showViewAllLink?: boolean
+  sourcePage?: string
 }
 
 const roomFooterNotes: Record<string, string> = {
@@ -20,6 +21,7 @@ const roomFooterNotes: Record<string, string> = {
 export const Rooms = ({
   enquireTarget = 'home',
   showViewAllLink = true,
+  sourcePage,
 }: RoomsProps): ReactElement => {
   return (
     <section id="rooms" className="bg-surface-container py-section-sm md:py-section-lg border-b border-outline">
@@ -123,7 +125,7 @@ export const Rooms = ({
                     eventName="room_enquire_click"
                     eventParams={{
                       room_slug: room.slug,
-                      source_page: enquireTarget === 'contact' ? '/rooms' : '/',
+                      source_page: sourcePage ?? (enquireTarget === 'contact' ? '/rooms' : '/'),
                     }}
                     className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary hover:bg-deep-indigo transition-colors duration-state-change font-label text-label-lg shrink-0"
                   >

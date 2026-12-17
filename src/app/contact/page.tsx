@@ -7,7 +7,7 @@ import { Contact } from '@/components/Contact'
 import { Footer } from '@/components/Footer'
 import { JsonLd } from '@/components/JsonLd'
 import { TrackedLink } from '@/components/TrackedLink'
-import { hotelData } from '@/data/hotel'
+import { LANDMARKS, TRANSIT_HUBS, hotelData } from '@/data/hotel'
 import { buildContactPageSchema } from '@/lib/schema'
 import { buildPageMetadata } from '@/lib/metadata'
 
@@ -79,11 +79,25 @@ const ContactPage = (): ReactElement => {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100 text-sm text-gray-700">
-                    {hotelData.nearbyPlaces.map((place) => (
+                    {LANDMARKS.map((place) => (
                       <tr key={place.name} className="hover:bg-gray-50 transition-colors">
-                        <td className="p-4 font-medium text-gray-900">{place.name}</td>
+                        <td className="p-4 font-medium text-gray-900">
+                          {place.name}
+                          <span className="block text-xs text-gray-500">
+                            {place.bank === 'west-bank-muni-ki-reti'
+                              ? 'Muni Ki Reti (Car accessible)'
+                              : 'Swarg Ashram (Walk via Janki Setu)'}
+                          </span>
+                        </td>
                         <td className="p-4">{place.distance}</td>
                         <td className="p-4">{place.time}</td>
+                      </tr>
+                    ))}
+                    {TRANSIT_HUBS.map((hub) => (
+                      <tr key={hub.name} className="hover:bg-gray-50 transition-colors">
+                        <td className="p-4 font-medium text-gray-900">{hub.name}</td>
+                        <td className="p-4">{hub.distance}</td>
+                        <td className="p-4">{hub.time}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -104,7 +118,7 @@ const ContactPage = (): ReactElement => {
                     className="w-full h-full"
                   />
                 </div>
-                <div className="mt-4 text-center">
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
                   <TrackedLink
                     href={hotelData.googleMapsUrl}
                     target="_blank"
@@ -116,6 +130,18 @@ const ContactPage = (): ReactElement => {
                     <Navigation className="w-4 h-4" />
                     Open in Google Maps
                   </TrackedLink>
+                  <Link
+                    href="/stay-near-janki-setu"
+                    className="text-sm font-semibold text-primary-700 hover:text-accent-600 transition-colors"
+                  >
+                    Stay Near Janki Setu →
+                  </Link>
+                  <Link
+                    href="/rishikesh-travel-guide"
+                    className="text-sm font-semibold text-primary-700 hover:text-accent-600 transition-colors"
+                  >
+                    Rishikesh Travel Guide →
+                  </Link>
                 </div>
               </div>
             </div>

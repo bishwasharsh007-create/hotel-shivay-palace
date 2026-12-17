@@ -5,6 +5,9 @@ export type WhatsappPlacement =
   | 'booking_fallback'
   | 'rooftop_cta'
   | 'contact'
+  | 'janki_setu_cta'
+  | 'yatra_group_cta'
+  | 'travel_guide_cta'
 
 export type PhonePlacement = 'header' | 'contact' | 'footer'
 

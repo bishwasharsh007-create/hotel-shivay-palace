@@ -13,13 +13,13 @@ import { buildRoomsPageSchema } from '@/lib/schema'
 import { buildPageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildPageMetadata({
-  title: `Rooms & Suites Near Janki Setu | ${hotelData.name} Rishikesh`,
+  title: `Rooms & Suites Near Janki Setu & Hemkund Sahib | ${hotelData.name} Rishikesh`,
   description:
-    'Explore Standard, Deluxe, Premium, and Premium with Window rooms near Janki Setu in Muni Ki Reti, Rishikesh. Tariffs starting ₹2,399/night with Wi-Fi and 24x7 reception.',
+    'Family hotel near Janki Setu (450 m) and Hemkund Sahib Gurudwara (600 m), and a couple-friendly stay near Ram Jhula & Beatles Ashram. AC rooms starting ₹2,399/night with Wi-Fi and 24x7 reception.',
   path: '/rooms',
   ogTitle: `Rooms & Suites | ${hotelData.name} Rishikesh`,
   ogDescription:
-    'Compare 4 boutique room categories near Janki Setu, Rishikesh with direct WhatsApp booking.',
+    'Compare 4 boutique room categories near Janki Setu, Muni Ki Reti & Swarg Ashram in Rishikesh.',
 })
 
 const RoomsPage = (): ReactElement => {
@@ -47,8 +47,11 @@ const RoomsPage = (): ReactElement => {
               Rooms &amp; Suites Near Janki Setu, Rishikesh
             </h1>
             <p className="text-white/80 max-w-3xl text-lg leading-relaxed">
-              Four thoughtfully maintained room categories for families, couples, and solo travelers,
-              just 150 meters from Janki Setu with 24-hour reception and direct rooftop cafe access.
+              Four private, air-conditioned room categories on the car-accessible Muni Ki Reti
+              bank—a welcoming family hotel near Janki Setu (450 m), Janki Setu Parking (220 m),
+              and Gurudwara Sri Hemkunt Sahib (600 m), plus a couple-friendly stay within walking
+              distance of Ram Jhula and Beatles Ashram. A comfortable modern alternative whenever
+              Swarg Ashram, Parmarth Niketan, or Gita Bhawan rooms are full.
             </p>
           </div>
         </section>
@@ -158,7 +161,7 @@ const RoomsPage = (): ReactElement => {
         <FaqSection
           title="Room & Stay FAQs"
           faqs={hotelData.roomFaqs}
-          backgroundClassName="bg-gray-50"
+          backgroundClassName="bg-surface-container border-t border-outline"
         />
       </main>
 

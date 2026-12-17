@@ -1,5 +1,6 @@
+import Link from 'next/link'
 import type { ReactElement } from 'react'
-import { Sunrise, Utensils, Coffee, Moon, UtensilsCrossed } from 'lucide-react'
+import { Sunrise, Utensils, Coffee, Moon, UtensilsCrossed, ArrowRight } from 'lucide-react'
 import { hotelData } from '@/data/hotel'
 import { RooftopCafeShowcase } from '@/components/RooftopCafeShowcase'
 import { TrackedLink } from '@/components/TrackedLink'
@@ -9,24 +10,24 @@ const experiences = [
     icon: Sunrise,
     title: 'Morning Chai & Breakfast',
     description:
-      'Freshly brewed masala chai, parathas, and wholesome breakfast from 7:00 AM.',
+      'Freshly brewed masala chai, stuffed parathas, and pure-veg breakfast from 7:00 AM.',
   },
   {
     icon: Utensils,
-    title: 'Local Himalayan Cuisine',
+    title: '100% Pure Veg Kitchen',
     description:
-      'Authentic North Indian and Garhwali comfort dishes prepared fresh to order.',
+      'Authentic North Indian, Himalayan, and Satvik vegetarian dishes prepared fresh to order.',
   },
   {
     icon: Coffee,
-    title: 'All-Day & International',
-    description: 'Artisan coffees, pasta, and healthy bowls served all day.',
+    title: 'All-Day Cafe Favorites',
+    description: 'Over 50 pure veg items—coffees, snacks, pasta, and platters served all day.',
   },
   {
     icon: Moon,
-    title: 'Sunset & Starlit Dining',
+    title: 'Post-Ganga Aarti Dining',
     description:
-      'Warm lantern-lit evenings with views of the illuminated Janki Setu bridge.',
+      'Unwind after evening Ganga Aarti at Parmarth Niketan with views of illuminated Janki Setu.',
   },
 ]
 
@@ -34,8 +35,8 @@ export const RooftopCafe = (): ReactElement => {
   const stats = [
     { value: hotelData.cafe.opensDisplay, label: 'Opens Daily' },
     { value: hotelData.cafe.lastOrderDisplay, label: 'Last Order' },
-    { value: `${hotelData.cafe.menuItemsCount} Items`, label: 'Curated Menu' },
-    { value: `${hotelData.cafe.guestRatingDisplay} ★`, label: 'Guest Rating' },
+    { value: `${hotelData.cafe.menuItemsCount} Veg`, label: 'Pure Veg Items' },
+    { value: `${hotelData.rating.ratingValue} ★`, label: 'Google Rating' },
   ]
 
   return (
@@ -47,14 +48,15 @@ export const RooftopCafe = (): ReactElement => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-5 flex flex-col gap-6">
             <span className="font-label text-label-md text-accent-light uppercase tracking-widest">
-              Signature Rooftop Cafe
+              100% Pure Vegetarian Rooftop Cafe
             </span>
             <h2 className="font-headline text-display-md-mobile md:text-display-md text-on-pine text-balance">
-              <em className="italic text-accent-light">Where Evenings Come Alive</em> Above the Ganga
+              <em className="italic text-accent-light">Pure Veg Dining</em> Above Janki Setu &amp; the Ganga
             </h2>
             <p className="font-body text-body-lg text-muted-on-dark text-pretty">
-              Our glass-walled and open-air rooftop overlooks the green Himalayan foothills by day
-              and the illuminated Janki Setu suspension bridge by night.
+              Perched atop Hotel Shivay Palace near Janki Setu and Ram Jhula, our 100% Pure
+              Vegetarian rooftop cafe welcomes hotel guests and walk-in diners for sunrise chai,
+              sunset snacks, and post-Ganga Aarti dinners.
             </p>
 
             <div className="grid grid-cols-2 gap-4 py-2">
@@ -71,7 +73,7 @@ export const RooftopCafe = (): ReactElement => {
               ))}
             </div>
 
-            <div>
+            <div className="flex flex-wrap items-center gap-4">
               <TrackedLink
                 href={hotelData.whatsappCafeHref}
                 target="_blank"
@@ -83,6 +85,14 @@ export const RooftopCafe = (): ReactElement => {
                 <UtensilsCrossed className="w-5 h-5" aria-hidden="true" />
                 <span>Reserve a Table on WhatsApp</span>
               </TrackedLink>
+
+              <Link
+                href="/rooftop-cafe"
+                className="inline-flex items-center gap-1.5 font-label text-label-lg text-accent-light hover:text-on-pine transition-colors duration-state-change"
+              >
+                <span>View Pure Veg Menu</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
 
