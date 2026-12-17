@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import { Navigation } from 'lucide-react'
+import { TrackedLink } from '@/components/TrackedLink'
 import { hotelData } from '@/data/hotel'
 
 const orderedPlaces = [
@@ -32,15 +33,17 @@ export const Location = (): ReactElement => {
           </address>
 
           <div>
-            <a
+            <TrackedLink
               href={hotelData.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
+              eventName="directions_click"
+              eventParams={{ source_page: '/' }}
               className="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-accent transition-colors duration-state-change"
             >
               <Navigation className="w-4 h-4" aria-hidden="true" />
               <span>Get Directions on Google Maps</span>
-            </a>
+            </TrackedLink>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -97,14 +100,16 @@ export const Location = (): ReactElement => {
                   Behind Shri Kailash Aashram · PIN {hotelData.address.postalCode}
                 </span>
               </div>
-              <a
+              <TrackedLink
                 href={hotelData.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                eventName="directions_click"
+                eventParams={{ source_page: '/' }}
                 className="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-deep-indigo transition-colors duration-state-change shrink-0"
               >
                 Open Map
-              </a>
+              </TrackedLink>
             </div>
           </div>
         </div>

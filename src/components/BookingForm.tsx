@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useSyncExternalStore } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
 import type { ReactElement, FormEvent, ChangeEvent } from 'react'
 import {
   CheckCircle,
@@ -11,6 +11,7 @@ import {
   Phone,
 } from 'lucide-react'
 import { hotelData } from '@/data/hotel'
+import { trackEvent } from '@/lib/analytics'
 
 export interface BookingFormProps {
   roomOptions: readonly { slug: string; name: string; priceDisplay?: string }[]
@@ -52,6 +53,13 @@ const emptySubscribe = (): (() => void) => () => {}
 const getClientToday = (): string => new Date().toISOString().split('T')[0]
 const getServerToday = (): string => ''
 
+const calculateNights = (checkIn: string, checkOut: string): number => {
+  const start = Date.parse(`${checkIn}T00:00:00Z`)
+  const end = Date.parse(`${checkOut}T00:00:00Z`)
+  if (Number.isNaN(start) || Number.isNaN(end) || end <= start) return 1
+  return Math.max(1, Math.round((end - start) / 86_400_000))
+}
+
 const buildWhatsappSummary = (
   data: BookingFormState,
   checkIn: string,
@@ -81,6 +89,7 @@ export const BookingForm = ({
   whatsappBaseUrl,
   sourceLabel = 'Homepage',
 }: BookingFormProps): ReactElement => {
+  const pathname = usePathname()
   const searchParams = useSearchParams()
   const roomParam = searchParams.get('room')
   const checkInParam = searchParams.get('checkIn')
@@ -95,6 +104,7 @@ export const BookingForm = ({
   )
 
   const [formData, setFormData] = useState<BookingFormState>(initialFormState)
+  const [honeypot, setHoneypot] = useState('')
   const [overrides, setOverrides] = useState<{
     queryKey: string
     roomType?: string
@@ -185,6 +195,11 @@ export const BookingForm = ({
 
     if (!validateForm()) return
 
+    const resolvedRoomType = selectedRoomType || 'Any available room'
+    const resolvedGuests = Number(selectedGuests) || 2
+    const nights = calculateNights(selectedCheckIn, selectedCheckOut)
+    const sourcePage = pathname || '/'
+
     const summaryText = buildWhatsappSummary(
       formData,
       selectedCheckIn,
@@ -196,6 +211,32 @@ export const BookingForm = ({
     const whatsappUrl = `${whatsappBaseUrl}?text=${encodeURIComponent(summaryText)}`
 
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+
+    trackEvent('booking_form_submit', {
+      room_type: resolvedRoomType,
+      guests: resolvedGuests,
+      nights,
+      source_page: sourcePage,
+    })
+
+    void fetch('/api/enquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: formData.name.trim(),
+        mobile: formData.mobile.trim(),
+        email: formData.email.trim(),
+        checkIn: selectedCheckIn,
+        checkOut: selectedCheckOut,
+        guests: resolvedGuests,
+        roomType: resolvedRoomType,
+        specialRequests: formData.specialRequests.trim(),
+        sourcePage,
+        website: honeypot,
+      }),
+      keepalive: true,
+    }).catch(() => {})
+
     setCopied(false)
     setSubmittedEnquiry({
       whatsappUrl,
@@ -256,6 +297,7 @@ export const BookingForm = ({
             href={activeSubmittedEnquiry.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', { placement: 'booking_fallback' })}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-pine text-on-pine hover:bg-deep-indigo transition-colors font-label text-label-lg"
           >
             <MessageCircle className="w-5 h-5" aria-hidden="true" />
@@ -285,6 +327,7 @@ export const BookingForm = ({
           Prefer a direct call? Reach our 24x7 desk at{' '}
           <a
             href={phoneHref}
+            onClick={() => trackEvent('phone_click', { placement: 'contact' })}
             className="text-primary font-semibold inline-flex items-center gap-1 tabular-nums"
           >
             <Phone className="w-4 h-4" aria-hidden="true" />
@@ -310,6 +353,18 @@ export const BookingForm = ({
 
   return (
     <form id="booking-form" onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input
+          type="text"
+          id="website"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
       <label className="flex flex-col gap-1.5">
         <span className="font-label text-label-md text-primary">Full Name *</span>
         <input

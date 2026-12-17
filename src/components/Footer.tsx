@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactElement } from 'react'
 import { Facebook, Instagram } from 'lucide-react'
+import { TrackedLink } from '@/components/TrackedLink'
 import { hotelData } from '@/data/hotel'
 
 interface TripadvisorIconProps {
@@ -119,12 +120,14 @@ export const Footer = (): ReactElement => {
           <h4 className="font-label text-label-md text-accent-light uppercase tracking-wider">
             Contact
           </h4>
-          <a
+          <TrackedLink
             href={hotelData.phoneHref}
+            eventName="phone_click"
+            eventParams={{ placement: 'footer' }}
             className="font-body text-body-md text-muted-on-dark hover:text-on-deep-indigo tabular-nums transition-colors duration-state-change"
           >
             {hotelData.phoneDisplay}
-          </a>
+          </TrackedLink>
           <a
             href={hotelData.emailHref}
             className="font-body text-body-md text-muted-on-dark hover:text-on-deep-indigo transition-colors duration-state-change"

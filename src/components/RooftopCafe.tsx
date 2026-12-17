@@ -2,6 +2,7 @@ import type { ReactElement } from 'react'
 import { Sunrise, Utensils, Coffee, Moon, UtensilsCrossed } from 'lucide-react'
 import { hotelData } from '@/data/hotel'
 import { RooftopCafeShowcase } from '@/components/RooftopCafeShowcase'
+import { TrackedLink } from '@/components/TrackedLink'
 
 const experiences = [
   {
@@ -71,15 +72,17 @@ export const RooftopCafe = (): ReactElement => {
             </div>
 
             <div>
-              <a
+              <TrackedLink
                 href={hotelData.whatsappCafeHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                eventName="whatsapp_click"
+                eventParams={{ placement: 'rooftop_cta' }}
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-accent text-on-accent hover:bg-accent-hover transition-colors duration-state-change font-label text-label-lg"
               >
                 <UtensilsCrossed className="w-5 h-5" aria-hidden="true" />
                 <span>Reserve a Table on WhatsApp</span>
-              </a>
+              </TrackedLink>
             </div>
           </div>
 

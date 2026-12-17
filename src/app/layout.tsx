@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import type { ReactElement, ReactNode } from 'react'
+import { GoogleAnalytics } from '@next/third-parties/google'
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google'
+import { MetaPixel } from '@/components/MetaPixel'
 import { SITE_URL, hotelData } from '@/data/hotel'
 import './globals.css'
 
@@ -68,6 +70,9 @@ interface RootLayoutProps {
 }
 
 const RootLayout = ({ children }: RootLayoutProps): ReactElement => {
+  const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim()
+  const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim()
+
   return (
     <html
       lang="en"
@@ -75,6 +80,8 @@ const RootLayout = ({ children }: RootLayoutProps): ReactElement => {
     >
       <body className="bg-surface text-on-surface font-body antialiased selection:bg-accent-soft selection:text-deep-indigo">
         {children}
+        {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
+        {metaPixelId ? <MetaPixel pixelId={metaPixelId} /> : null}
       </body>
     </html>
   )

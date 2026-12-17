@@ -7,6 +7,7 @@ import { Header } from '@/components/Header'
 import { FaqSection } from '@/components/FaqSection'
 import { Footer } from '@/components/Footer'
 import { JsonLd } from '@/components/JsonLd'
+import { TrackedLink } from '@/components/TrackedLink'
 import { hotelData } from '@/data/hotel'
 import { buildCafePageSchema } from '@/lib/schema'
 import { buildPageMetadata } from '@/lib/metadata'
@@ -70,15 +71,17 @@ const RooftopCafePage = (): ReactElement => {
             </p>
 
             <div className="flex flex-wrap gap-4">
-              <a
+              <TrackedLink
                 href={hotelData.whatsappCafeHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                eventName="whatsapp_click"
+                eventParams={{ placement: 'rooftop_cta' }}
                 className="btn-primary inline-flex items-center gap-2"
               >
                 <MessageCircle className="w-5 h-5" />
                 Reserve a Table on WhatsApp
-              </a>
+              </TrackedLink>
               <Link href="/contact#booking" className="btn-outline inline-flex items-center gap-2">
                 Book a Stay + Cafe Visit
               </Link>
@@ -163,15 +166,17 @@ const RooftopCafePage = (): ReactElement => {
                   </p>
                 </div>
               </div>
-              <a
+              <TrackedLink
                 href={hotelData.whatsappCafeHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                eventName="whatsapp_click"
+                eventParams={{ placement: 'rooftop_cta' }}
                 className="btn-primary whitespace-nowrap inline-flex items-center gap-2"
               >
                 <MessageCircle className="w-5 h-5" />
                 Reserve on WhatsApp
-              </a>
+              </TrackedLink>
             </div>
           </div>
         </section>

@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
 import { Menu, X, Phone } from 'lucide-react'
+import { trackEvent } from '@/lib/analytics'
 import type { NavLinkItem } from '@/data/hotel'
 
 export interface HeaderShellProps {
@@ -108,6 +109,7 @@ export const HeaderShell = ({
         <div className="hidden lg:flex items-center gap-4 shrink-0">
           <a
             href={phoneHref}
+            onClick={() => trackEvent('phone_click', { placement: 'header' })}
             className="inline-flex items-center gap-1.5 font-label text-label-lg text-primary hover:text-accent transition-colors duration-state-change tabular-nums"
           >
             <Phone className="w-4 h-4" aria-hidden="true" />
@@ -159,6 +161,7 @@ export const HeaderShell = ({
           <div className="mt-6 space-y-4">
             <a
               href={phoneHref}
+              onClick={() => trackEvent('phone_click', { placement: 'header' })}
               className="flex items-center gap-3 py-3 font-label text-title-md text-primary tabular-nums"
             >
               <Phone className="w-5 h-5 text-accent" aria-hidden="true" />

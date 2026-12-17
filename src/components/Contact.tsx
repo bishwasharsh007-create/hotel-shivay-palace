@@ -3,6 +3,7 @@ import type { ReactElement } from 'react'
 import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { hotelData } from '@/data/hotel'
 import { BookingForm } from '@/components/BookingForm'
+import { TrackedLink } from '@/components/TrackedLink'
 
 export interface ContactProps {
   sourceLabel?: string
@@ -66,8 +67,10 @@ export const Contact = ({ sourceLabel = 'Homepage' }: ContactProps): ReactElemen
           </div>
 
           <div className="flex flex-col gap-4 border-y border-on-deep-indigo/15 py-5">
-            <a
+            <TrackedLink
               href={hotelData.phoneHref}
+              eventName="phone_click"
+              eventParams={{ placement: 'contact' }}
               className="flex items-center gap-3 text-on-deep-indigo hover:text-accent-light transition-colors duration-state-change"
             >
               <Phone className="w-5 h-5 text-accent-light shrink-0" aria-hidden="true" />
@@ -79,7 +82,7 @@ export const Contact = ({ sourceLabel = 'Homepage' }: ContactProps): ReactElemen
                   {hotelData.phoneDisplay}
                 </span>
               </div>
-            </a>
+            </TrackedLink>
 
             <a
               href={hotelData.emailHref}
@@ -113,25 +116,29 @@ export const Contact = ({ sourceLabel = 'Homepage' }: ContactProps): ReactElemen
             </span>
             <p className="font-body text-body-md text-muted-on-dark">
               Arriving in Rishikesh today? Call{' '}
-              <a
+              <TrackedLink
                 href={hotelData.phoneHref}
+                eventName="phone_click"
+                eventParams={{ placement: 'contact' }}
                 className="text-on-deep-indigo underline hover:text-accent-light tabular-nums"
               >
                 {hotelData.phoneDisplay}
-              </a>{' '}
+              </TrackedLink>{' '}
               for instant room confirmation.
             </p>
           </div>
 
-          <a
+          <TrackedLink
             href={hotelData.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            eventName="whatsapp_click"
+            eventParams={{ placement: 'contact' }}
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-accent text-on-accent hover:bg-accent-hover transition-colors duration-state-change font-label text-label-lg"
           >
             <MessageCircle className="w-5 h-5" aria-hidden="true" />
             <span>Chat Directly on WhatsApp</span>
-          </a>
+          </TrackedLink>
         </aside>
       </div>
     </section>

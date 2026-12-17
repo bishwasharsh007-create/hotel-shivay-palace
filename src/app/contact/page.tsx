@@ -6,6 +6,7 @@ import { Header } from '@/components/Header'
 import { Contact } from '@/components/Contact'
 import { Footer } from '@/components/Footer'
 import { JsonLd } from '@/components/JsonLd'
+import { TrackedLink } from '@/components/TrackedLink'
 import { hotelData } from '@/data/hotel'
 import { buildContactPageSchema } from '@/lib/schema'
 import { buildPageMetadata } from '@/lib/metadata'
@@ -104,15 +105,17 @@ const ContactPage = (): ReactElement => {
                   />
                 </div>
                 <div className="mt-4 text-center">
-                  <a
+                  <TrackedLink
                     href={hotelData.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    eventName="directions_click"
+                    eventParams={{ source_page: '/contact' }}
                     className="inline-flex items-center gap-2 text-primary-700 font-semibold hover:text-accent-600 transition-colors"
                   >
                     <Navigation className="w-4 h-4" />
                     Open in Google Maps
-                  </a>
+                  </TrackedLink>
                 </div>
               </div>
             </div>

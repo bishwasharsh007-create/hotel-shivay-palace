@@ -7,6 +7,7 @@ import { Rooms } from '@/components/Rooms'
 import { FaqSection } from '@/components/FaqSection'
 import { Footer } from '@/components/Footer'
 import { JsonLd } from '@/components/JsonLd'
+import { TrackedLink } from '@/components/TrackedLink'
 import { hotelData } from '@/data/hotel'
 import { buildRoomsPageSchema } from '@/lib/schema'
 import { buildPageMetadata } from '@/lib/metadata'
@@ -90,12 +91,14 @@ const RoomsPage = (): ReactElement => {
                         ₹{room.priceDisplay} / night
                       </td>
                       <td className="p-4">
-                        <Link
+                        <TrackedLink
                           href={`/contact?room=${room.slug}#booking`}
+                          eventName="room_enquire_click"
+                          eventParams={{ room_slug: room.slug, source_page: '/rooms' }}
                           className="inline-block bg-accent-500 text-white font-semibold px-4 py-2 rounded-lg hover:bg-accent-600 transition-colors"
                         >
                           Enquire
-                        </Link>
+                        </TrackedLink>
                       </td>
                     </tr>
                   ))}

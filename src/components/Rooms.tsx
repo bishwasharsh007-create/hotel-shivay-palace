@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactElement } from 'react'
 import { ArrowRight, Check } from 'lucide-react'
+import { TrackedLink } from '@/components/TrackedLink'
 import { hotelData } from '@/data/hotel'
 
 export interface RoomsProps {
@@ -117,12 +118,17 @@ export const Rooms = ({
                   <span className="font-body text-body-md text-muted">
                     {roomFooterNotes[room.slug] ?? 'Indicative tariff'}
                   </span>
-                  <Link
+                  <TrackedLink
                     href={enquireHref}
+                    eventName="room_enquire_click"
+                    eventParams={{
+                      room_slug: room.slug,
+                      source_page: enquireTarget === 'contact' ? '/rooms' : '/',
+                    }}
                     className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary hover:bg-deep-indigo transition-colors duration-state-change font-label text-label-lg shrink-0"
                   >
                     Enquire for Room
-                  </Link>
+                  </TrackedLink>
                 </footer>
               </article>
             )
