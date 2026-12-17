@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/data/hotel'
 
 const sitemap = (): MetadataRoute.Sitemap => {
-  const lastModified = new Date()
+  const lastModified = new Date('2026-12-17')
 
   return [
     {

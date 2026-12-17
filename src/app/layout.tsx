@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: 'amvF57Mf-xo15V5hf8DDZ1zhjnovZuhTK0XdSJV3MuM',
+  },
   icons: {
     icon: [
       { url: '/icon.png', type: 'image/png' },
