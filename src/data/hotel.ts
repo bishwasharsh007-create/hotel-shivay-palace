@@ -75,6 +75,12 @@ export interface NavLinkItem {
   href: string
 }
 
+export interface PackageItineraryDay {
+  day: string
+  title: string
+  summary: string
+}
+
 export interface PackageItem {
   slug: string
   title: string
@@ -95,6 +101,10 @@ export interface PackageItem {
   summary: string
   inclusions: readonly string[]
   whatsappHref: string
+  detailPath?: string
+  dayByDayItinerary?: readonly PackageItineraryDay[]
+  whoItFits?: readonly string[]
+  faqs?: readonly FaqItem[]
 }
 
 export const SITE_URL = 'https://www.hotelshivaypalace.in'
@@ -454,6 +464,54 @@ export const STAY_PACKAGES: readonly PackageItem[] = [
     ],
     whatsappHref:
       'https://wa.me/918006617733?text=Hi%2C%20I%20want%20to%20book%20the%20Special%20Couple%20Package%20(3%20Days%20%2F%202%20Nights%20-%20%E2%82%B98%2C499%2FCouple)%20at%20Hotel%20Shivay%20Palace.%20Preferred%20Check-in%20Date%3A%20',
+    detailPath: '/packages/3-days-2-nights-rishikesh-couple-package',
+    whoItFits: [
+      'Friday-to-Sunday weekend couples seeking a zero-hassle 2-night Rishikesh escape',
+      'First-time visitors wanting AC Deluxe comfort, Pure Veg meals & included 2-day scooty',
+      'Driving couples parking easily near Janki Setu Parking (220 m) on the Muni Ki Reti bank',
+    ],
+    dayByDayItinerary: [
+      {
+        day: 'Day 1',
+        title: 'Muni Ki Reti Arrival, Ganga Aarti & Rooftop Dinner',
+        summary:
+          'Arrive on the car-accessible Muni Ki Reti bank behind Shri Kailash Ashram (1:00 PM check-in) with welcome drinks. Walk across Janki Setu (450 m) for Parmarth Niketan Ganga Aarti (1.1 km) or visit Purnanand Ghat (350 m) before returning for a 100% Pure Veg dinner at our Rooftop Cafe.',
+      },
+      {
+        day: 'Day 2',
+        title: 'Waterfall Scooty Ride, Cafes & Swarg Ashram Walk',
+        summary:
+          'Start with Pure Veg breakfast from 7:00 AM, then pick up your included scooty for rides toward Neer Garh or Patna Waterfall. Spend the afternoon exploring riverside cafes, Ram Jhula (1.4 km), and Swarg Ashram (check current entry status before visiting Beatles Ashram / 84 Kutia), ending with sunset tea and dinner at the Rooftop Cafe.',
+      },
+      {
+        day: 'Day 3',
+        title: 'Riverside Morning Stroll & Departure',
+        summary:
+          'Enjoy an unhurried morning walk near Janki Setu and Purnanand Ghat before a fresh Pure Veg breakfast at the Rooftop Cafe and smooth check-out by 11:00 AM (complimentary luggage storage available at our 24-hour desk).',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is included in the ₹8,499 3 Days / 2 Nights Rishikesh couple package?',
+        answer:
+          'The ₹8,499/couple weekend package covers 2 nights in an AC Deluxe Room, two daily 100% Pure Veg meals (breakfast and dinner), 2 days of rented scooty access, welcome drinks on arrival, high-speed Wi-Fi, and 24/7 hot water (GST extra as applicable).',
+      },
+      {
+        question: 'Can we customize this 2N/3D package with a room upgrade or extra night?',
+        answer:
+          'Yes. Use the interactive Package Customizer below to upgrade to a Premium or Premium with Window room, add 1–2 extra nights, switch scooty to private cab sightseeing, or request Jain/no-onion-garlic meals and room decor before confirming on WhatsApp.',
+      },
+      {
+        question: 'What are the scooty fuel rules and ID requirements for this weekend stay?',
+        answer:
+          'Scooty fuel is excluded and paid directly based on riding distance. A valid two-wheeler driving licence and original government photo ID are mandatory at scooty handover, and both adult guests require valid original IDs at 1:00 PM check-in.',
+      },
+      {
+        question: 'How far is the hotel from Janki Setu Parking and evening Ganga Aarti?',
+        answer:
+          'Hotel Shivay Palace sits behind Shri Kailash Ashram (51 m) in Muni Ki Reti—just 220 m (3-minute walk) from Janki Setu Parking, 350 m from Purnanand Ghat, and 450 m from Janki Setu for walking to Parmarth Niketan (1.1 km).',
+      },
+    ],
   },
   {
     slug: 'couple-3n-4d',
@@ -484,6 +542,60 @@ export const STAY_PACKAGES: readonly PackageItem[] = [
     ],
     whatsappHref:
       'https://wa.me/918006617733?text=Hi%2C%20I%20want%20to%20book%20the%20Bestselling%20Couple%20Package%20(4%20Days%20%2F%203%20Nights%20-%20%E2%82%B912%2C499%2FCouple)%20at%20Hotel%20Shivay%20Palace.%20Preferred%20Check-in%20Date%3A%20',
+    detailPath: '/packages/4-days-3-nights-rishikesh-couple-package',
+    whoItFits: [
+      'Couples seeking our bestselling 3-night pace across Ganga Aarti, waterfalls, cafes & ashrams',
+      'Guests wanting complimentary evening tea & snacks at our 100% Pure Veg Rooftop Cafe',
+      'Travelers who want 3 full scooty days plus power backup & 24/7 hot water in Muni Ki Reti',
+    ],
+    dayByDayItinerary: [
+      {
+        day: 'Day 1',
+        title: 'Muni Ki Reti Arrival & First Ganga Aarti',
+        summary:
+          'Arrive by car in Muni Ki Reti near Janki Setu Parking (220 m) for 1:00 PM check-in and welcome drinks. Walk 4 minutes to Purnanand Ghat (350 m) or cross Janki Setu (450 m) to Parmarth Niketan (1.1 km) for evening Ganga Aarti, followed by Pure Veg dinner.',
+      },
+      {
+        day: 'Day 2',
+        title: 'Waterfall Scooty Ride & Sunset Rooftop Tea',
+        summary:
+          'Enjoy a fresh Pure Veg breakfast from 7:00 AM, then ride your included scooty to Neer Garh Waterfall and Tapovan cafes. Return before sunset for complimentary evening tea & snack at our 100% Pure Veg Rooftop Cafe and dinner.',
+      },
+      {
+        day: 'Day 3',
+        title: 'Swarg Ashram Heritage Walk & Hill Viewpoints',
+        summary:
+          'Walk across Janki Setu to cover Ved Niketan (800 m), Vanprastha Ashram (950 m), Gita Bhawan (1.5 km), Ram Jhula (1.4 km), and Beatles Ashram / 84 Kutia (1.2 km; check current entry status before visiting). Ride toward Kunjapuri or riverside viewpoints in the afternoon before a farewell rooftop dinner.',
+      },
+      {
+        day: 'Day 4',
+        title: 'Kailash Gate Stroll, Breakfast & Check-Out',
+        summary:
+          'Take an easy morning stroll near Kailash Gate (290 m) and Shri Kailash Ashram (51 m), enjoy breakfast at our Rooftop Cafe, and check out smoothly by 11:00 AM.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Why is 4 Days / 3 Nights our bestselling Rishikesh couple package?',
+        answer:
+          'Three nights let couples balance both banks without rushing: one evening for Parmarth Niketan or Purnanand Ghat Ganga Aarti, a full day of waterfall and Tapovan cafe scooty rides, a dedicated Swarg Ashram walking day, plus relaxed rooftop sunsets—all for ₹12,499/couple (saving ₹3,001).',
+      },
+      {
+        question: 'When are complimentary evening tea and snacks served in this package?',
+        answer:
+          'Complimentary evening tea and snacks are served during sunset hours at our 100% Pure Veg Rooftop Cafe, letting you relax overlooking the Rishikesh hills and illuminated Janki Setu bridge between daytime sightseeing and dinner (Rooftop Cafe remains open until 11:00 PM last order).',
+      },
+      {
+        question: 'Can we upgrade from Deluxe Room to Premium or Premium with Window?',
+        answer:
+          'Yes. Use the interactive Package Customizer below to select Upgrade to Premium Room or Upgrade to Premium with Window, then click Get Custom Quote on WhatsApp. Our front desk will confirm room availability and the revised couple tariff before finalizing your dates.',
+      },
+      {
+        question: 'Can we customize scooty days or add river rafting and honeymoon room decor?',
+        answer:
+          'Yes. Every couple package can be tailored with private cab sightseeing instead of a scooty, extra nights, Jain/no-onion-garlic pure veg meals, anniversary or honeymoon room decor, and local river rafting assistance through the Package Customizer before confirming directly on WhatsApp.',
+      },
+    ],
   },
   {
     slug: 'couple-4n-5d',
@@ -513,6 +625,66 @@ export const STAY_PACKAGES: readonly PackageItem[] = [
     ],
     whatsappHref:
       'https://wa.me/918006617733?text=Hi%2C%20I%20want%20to%20book%20the%20Premium%20Couple%20Vacation%20Package%20(5%20Days%20%2F%204%20Nights%20-%20%E2%82%B916%2C499%2FCouple)%20at%20Hotel%20Shivay%20Palace.%20Preferred%20Check-in%20Date%3A%20',
+    detailPath: '/packages/5-days-4-nights-rishikesh-couple-package',
+    whoItFits: [
+      'Honeymooners and anniversary couples wanting larger Premium Room comfort & Free Late Check-Out',
+      'Slow-travel couples seeking 4 nights to explore waterfalls, yoga ashrams & cafes without rushing',
+      'Guests upgrading to 42" Smart TV, mini refrigerator, seating area & 4 full scooty days',
+    ],
+    dayByDayItinerary: [
+      {
+        day: 'Day 1',
+        title: 'Muni Ki Reti Arrival, Premium Room & Sunset Aarti',
+        summary:
+          'Check in at 1:00 PM with welcome drinks and settle into your spacious Premium Room (42" Smart TV, mini refrigerator & seating area). Walk 4 minutes to Purnanand Ghat (350 m) for quiet evening Ganga Aarti, then dine at our 100% Pure Veg Rooftop Cafe.',
+      },
+      {
+        day: 'Day 2',
+        title: 'Full Swarg Ashram Heritage & Riverside Walk',
+        summary:
+          'Enjoy a fresh Pure Veg breakfast from 7:00 AM before crossing Janki Setu (450 m) to visit Ved Niketan (800 m), Vanprastha Ashram (950 m), Parmarth Niketan (1.1 km), Gita Bhawan (1.5 km), and Ram Jhula (1.4 km), ending with sunset dinner on the rooftop.',
+      },
+      {
+        day: 'Day 3',
+        title: 'Waterfall Scooty Ride, Cafes & Parmarth Ganga Aarti',
+        summary:
+          'Ride your included scooty to Neer Garh or Patna Waterfall and spend a relaxed afternoon cafe hopping. Return via Janki Setu Parking (220 m) or stay across for grand evening Ganga Aarti at Parmarth Niketan before a 100% Pure Veg dinner.',
+      },
+      {
+        day: 'Day 4',
+        title: 'Kunjapuri Sunrise, Beatles Ashram & Farewell Dinner',
+        summary:
+          'Take an early sunrise scooty ride toward Kunjapuri Temple or riverside Ganga beach viewpoints (or request rafting/yoga assistance from reception), stop by Beatles Ashram / 84 Kutia (1.2 km; check current entry status), and unwind with a farewell Pure Veg rooftop dinner.',
+      },
+      {
+        day: 'Day 5',
+        title: 'Slow Morning Breakfast & Free Late Check-Out',
+        summary:
+          'Savor an unhurried morning masala chai and Pure Veg breakfast at the Rooftop Cafe, pack at ease, and enjoy Free Late Check-Out (subject to availability) before onward travel.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What extra room features are included in the 4N/5D Premium Room package?',
+        answer:
+          'Our Premium Room upgrades your 4-night stay from the Deluxe Room with larger modern interiors, a 42-inch Smart TV, mini refrigerator, and dedicated seating area—plus king-size bedding, high-speed Wi-Fi, 24/7 hot water, and daily housekeeping for unhurried slow-travel and honeymoon comfort.',
+      },
+      {
+        question: 'How does Free Late Check-Out work in the 5 Days / 4 Nights package?',
+        answer:
+          'Standard hotel check-out is 11:00 AM, whereas the Premium Couple Vacation package includes complimentary late check-out subject to room availability on your departure day. Confirm your departure window with our 24-hour reception desk the evening before—and luggage storage remains complimentary anytime.',
+      },
+      {
+        question: 'Can we customize this 5D/4N stay with honeymoon decor or a Premium with Window upgrade?',
+        answer:
+          'Yes. Use the interactive Package Customizer below to request Honeymoon / Anniversary Room Decor, upgrade to Premium with Window, switch to Jain / no-onion-garlic pure veg meals, or add extra nights before confirming final availability and tariff directly on WhatsApp.',
+      },
+      {
+        question: 'Can we swap scooty days for a private cab or combine both during 5 days?',
+        answer:
+          'Yes. The base ₹16,499 package includes 4 days of rented scooty access (fuel excluded; valid driving licence required). Through the Package Customizer, you can switch to private cab sightseeing, request a stay-and-meals-only quote, or arrange a private cab day excursion via front desk.',
+      },
+    ],
   },
 ] as const
 

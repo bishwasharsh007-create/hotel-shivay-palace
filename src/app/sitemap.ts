@@ -24,6 +24,24 @@ const sitemap = (): MetadataRoute.Sitemap => {
       priority: 0.9,
     },
     {
+      url: `${SITE_URL}/packages/3-days-2-nights-rishikesh-couple-package`,
+      lastModified: new Date('2026-12-18'),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${SITE_URL}/packages/4-days-3-nights-rishikesh-couple-package`,
+      lastModified: new Date('2026-12-18'),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${SITE_URL}/packages/5-days-4-nights-rishikesh-couple-package`,
+      lastModified: new Date('2026-12-18'),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
       url: `${SITE_URL}/rooftop-cafe`,
       lastModified,
       changeFrequency: 'weekly',

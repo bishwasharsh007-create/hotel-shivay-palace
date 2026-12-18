@@ -180,6 +180,16 @@ const PackagesPage = (): ReactElement => {
               </span>
             </div>
 
+            <div className="bg-surface-container border border-outline rounded-xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+              <p className="font-body text-body-md text-primary">
+                <strong className="font-semibold">100% Flexible Planning:</strong> Every package can
+                be customized for extra nights, room upgrades, cab transfers, Jain meals, or decor.
+              </p>
+              <span className="font-label text-label-md text-pine">
+                Open any package below to customize
+              </span>
+            </div>
+
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 items-stretch">
               {STAY_PACKAGES.map((pkg) => (
                 <article
@@ -282,6 +292,15 @@ const PackagesPage = (): ReactElement => {
                       <FileText className="w-4 h-4" aria-hidden="true" />
                       <span>Enquire via Form</span>
                     </TrackedLink>
+                    {pkg.detailPath && (
+                      <Link
+                        href={pkg.detailPath}
+                        className="w-full inline-flex items-center justify-center gap-1.5 pt-1 font-label text-label-md text-pine hover:text-primary transition-colors duration-state-change"
+                      >
+                        <span>View Itinerary &amp; Customize</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
+                    )}
                   </footer>
                 </article>
               ))}

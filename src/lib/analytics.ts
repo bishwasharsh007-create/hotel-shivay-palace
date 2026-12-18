@@ -10,6 +10,7 @@ export type WhatsappPlacement =
   | 'travel_guide_cta'
   | 'packages_card'
   | 'packages_cta'
+  | 'package_customizer'
 
 export type PhonePlacement = 'header' | 'contact' | 'footer'
 
@@ -31,6 +32,10 @@ export interface AnalyticsEventMap {
     source_page: string
   }
   package_enquire_click: {
+    package_slug: string
+    source_page: string
+  }
+  package_custom_enquire: {
     package_slug: string
     source_page: string
   }
@@ -101,6 +106,14 @@ const dispatchMetaEvent = <K extends AnalyticsEventName>(
       fbq('track', 'InitiateCheckout', {
         content_ids: [p.package_slug],
         content_type: 'hotel_package',
+      })
+      return
+    }
+    case 'package_custom_enquire': {
+      const p = params as AnalyticsEventMap['package_custom_enquire']
+      fbq('track', 'InitiateCheckout', {
+        content_ids: [p.package_slug],
+        content_type: 'hotel_package_custom',
       })
       return
     }

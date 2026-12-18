@@ -6,6 +6,7 @@ import {
   PACKAGES_FAQS,
   hotelData,
   type FaqItem,
+  type PackageItem,
 } from '@/data/hotel'
 
 interface SchemaGraph {
@@ -407,6 +408,89 @@ export const buildPackagesPageSchema = ({
       },
       buildFaqEntity(PACKAGES_FAQS),
     ],
+  }
+}
+
+export const buildPackageDetailPageSchema = ({
+  pkg,
+  title,
+  description,
+  path,
+}: {
+  pkg: PackageItem
+  title: string
+  description: string
+  path: string
+}): SchemaGraph => {
+  const pageUrl = `${SITE_URL}${path}`
+  const tripGraph: Array<Record<string, unknown>> = [
+    buildBreadcrumbEntity([
+      { name: 'Home', path: '/' },
+      { name: 'Packages', path: '/packages' },
+      { name: pkg.shortTitle, path },
+    ]),
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      name: title,
+      description,
+      url: pageUrl,
+      isPartOf: { '@id': websiteId },
+      about: { '@id': hotelId },
+    },
+    {
+      '@type': 'TouristTrip',
+      name: `${pkg.title} (${pkg.durationLabel})`,
+      description,
+      touristType: 'Couples',
+      provider: {
+        '@type': 'Hotel',
+        '@id': hotelId,
+        name: hotelData.name,
+        url: SITE_URL,
+      },
+      ...(pkg.dayByDayItinerary
+        ? {
+            itinerary: {
+              '@type': 'ItemList',
+              itemListElement: pkg.dayByDayItinerary.map((item, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: `${item.day}: ${item.title}`,
+                description: item.summary,
+              })),
+            },
+          }
+        : {}),
+      offers: {
+        '@type': 'Offer',
+        name: `${pkg.title} (${pkg.durationLabel})`,
+        url: pageUrl,
+        priceCurrency: 'INR',
+        price: pkg.offerPriceInr,
+        availability: 'https://schema.org/InStock',
+        itemOffered: {
+          '@type': 'HotelRoom',
+          name: pkg.roomCategory,
+          image: toAbsoluteUrl(pkg.image),
+        },
+        offeredBy: {
+          '@type': 'Hotel',
+          '@id': hotelId,
+          name: hotelData.name,
+          url: SITE_URL,
+        },
+      },
+    },
+  ]
+
+  if (pkg.faqs && pkg.faqs.length > 0) {
+    tripGraph.push(buildFaqEntity(pkg.faqs))
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': tripGraph,
   }
 }
 

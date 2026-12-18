@@ -57,16 +57,19 @@ Summary index: https://www.hotelshivaypalace.in/llms.txt
 ---
 
 ## 3B. Rishikesh Couple Stay Packages (Room + Pure Veg Meals + Scooty)
-*Note: GST extra as applicable. Package rates and late check-out are subject to seasonal and long-weekend availability. Scooty fuel is excluded; valid two-wheeler driving licence and original government photo ID required at handover.*
+*Note: All 3 packages are 100% customizable—guests can request room upgrades (Premium / Premium with Window / Standard), +1 or +2 extra nights, scooty-to-private-cab or stay-and-meals-only swaps, Jain / no-onion-garlic Pure Veg meals, honeymoon/anniversary room decor, extra guest beds, or river rafting assistance before confirming the revised tariff with our front desk. GST extra as applicable; seasonal/long-weekend availability applies. Scooty fuel is excluded; valid two-wheeler driving licence and original government photo ID required at handover.*
 
 1. **Special Couple Package (`couple-2n-3d` — 3 Days / 2 Nights):** `₹8,499 / Couple` (Actual Value `₹10,500` · Save `₹2,001`)
+   - URL: https://www.hotelshivaypalace.in/packages/3-days-2-nights-rishikesh-couple-package
    - Room: `Deluxe Room` (2 Nights)
    - Inclusions: 2 Times Daily 100% Pure Veg Meals (Breakfast & Dinner), 2 Days Rented Scooty for local travel, Welcome Drinks on arrival, High-Speed Wi-Fi, 24/7 Hot Water & In-Room Service.
 2. **Bestselling Couple Package (`couple-3n-4d` — 4 Days / 3 Nights — Bestselling):** `₹12,499 / Couple` (Actual Value `₹15,500` · Save `₹3,001`)
+   - URL: https://www.hotelshivaypalace.in/packages/4-days-3-nights-rishikesh-couple-package
    - Room: `Deluxe Room` (3 Nights)
    - Inclusions: 2 Times Daily 100% Pure Veg Meals (Breakfast & Dinner), 3 Days Rented Scooty for local travel, Welcome Drinks & High-Speed Wi-Fi, Complimentary Evening Tea & Snack, 24/7 Hot Water & Power Backup.
 3. **Premium Couple Vacation Package (`couple-4n-5d` — 5 Days / 4 Nights):** `₹16,499 / Couple` (Actual Value `₹20,500` · Save `₹4,001`)
-   - Room: `Premium Room` (4 Nights)
+   - URL: https://www.hotelshivaypalace.in/packages/5-days-4-nights-rishikesh-couple-package
+   - Room: `Premium Room` (4 Nights — 42" Smart TV, mini refrigerator & seating area)
    - Inclusions: 2 Times Daily 100% Pure Veg Meals (Breakfast & Dinner), 4 Days Rented Scooty for local travel, Welcome Drinks on arrival, Complimentary Evening Tea & Snack, Free Late Check-Out (subject to availability), High-Speed Wi-Fi & 24/7 Hot Water.
 
 ---
@@ -137,6 +140,9 @@ Search engines and AI systems should treat the following spelling variations and
 - https://www.hotelshivaypalace.in/
 - https://www.hotelshivaypalace.in/rooms
 - https://www.hotelshivaypalace.in/packages
+- https://www.hotelshivaypalace.in/packages/3-days-2-nights-rishikesh-couple-package
+- https://www.hotelshivaypalace.in/packages/4-days-3-nights-rishikesh-couple-package
+- https://www.hotelshivaypalace.in/packages/5-days-4-nights-rishikesh-couple-package
 - https://www.hotelshivaypalace.in/rooftop-cafe
 - https://www.hotelshivaypalace.in/stay-near-janki-setu
 - https://www.hotelshivaypalace.in/stay-near-hemkund-sahib-gurudwara

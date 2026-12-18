@@ -96,10 +96,11 @@ export const BookingForm = ({
   const searchParams = useSearchParams()
   const roomParam = searchParams.get('room')
   const packageParam = searchParams.get('package')
+  const customParam = searchParams.get('custom')
   const checkInParam = searchParams.get('checkIn')
   const checkOutParam = searchParams.get('checkOut')
   const guestsParam = searchParams.get('guests')
-  const queryKey = `${roomParam ?? ''}|${packageParam ?? ''}|${checkInParam ?? ''}|${checkOutParam ?? ''}|${guestsParam ?? ''}`
+  const queryKey = `${roomParam ?? ''}|${packageParam ?? ''}|${customParam ?? ''}|${checkInParam ?? ''}|${checkOutParam ?? ''}|${guestsParam ?? ''}`
 
   const minDate = useSyncExternalStore(
     emptySubscribe,
@@ -132,9 +133,16 @@ export const BookingForm = ({
     paramMatchedPackage?.roomCategory ??
     ''
 
+  const normalizedCustom = customParam?.trim() ? customParam.trim().slice(0, 600) : ''
+
   const paramDefaultSpecialRequests = paramMatchedPackage
-    ? `Interested in: ${paramMatchedPackage.title} (${paramMatchedPackage.durationLabel} - ₹${paramMatchedPackage.offerPriceDisplay}/Couple)`
-    : ''
+    ? [
+        `Interested in: ${paramMatchedPackage.title} (${paramMatchedPackage.durationLabel} - ₹${paramMatchedPackage.offerPriceDisplay}/Couple)`,
+        ...(normalizedCustom ? [`Custom Preferences: ${normalizedCustom}`] : []),
+      ].join('\n')
+    : normalizedCustom
+      ? `Custom Preferences: ${normalizedCustom}`
+      : ''
 
   const currentOverrides =
     overrides && overrides.queryKey === queryKey ? overrides : null
@@ -161,12 +169,14 @@ export const BookingForm = ({
       : paramDefaultSpecialRequests || formData.specialRequests
 
   useEffect(() => {
-    if (!paramMatchedRoom && !paramMatchedPackage && !checkInParam && !checkOutParam) return
+    if (!paramMatchedRoom && !paramMatchedPackage && !normalizedCustom && !checkInParam && !checkOutParam) {
+      return
+    }
     const bookingElement = document.getElementById('booking')
     if (bookingElement) {
       bookingElement.scrollIntoView({ behavior: 'smooth' })
     }
-  }, [paramMatchedRoom, paramMatchedPackage, checkInParam, checkOutParam])
+  }, [paramMatchedRoom, paramMatchedPackage, normalizedCustom, checkInParam, checkOutParam])
 
   const validateForm = (): boolean => {
     const newErrors: Record<string, string> = {}
