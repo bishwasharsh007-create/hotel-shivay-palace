@@ -5,8 +5,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
-import { Menu, X, Phone, Facebook, Instagram, ExternalLink } from 'lucide-react'
-import { TripadvisorIcon } from '@/components/SocialIcons'
+import { Menu, X, Phone } from 'lucide-react'
+import {
+  FacebookIcon,
+  InstagramIcon,
+  OtaBrandIcon,
+  TripadvisorIcon,
+} from '@/components/SocialIcons'
 import { trackEvent } from '@/lib/analytics'
 import type { NavLinkItem } from '@/data/hotel'
 
@@ -65,10 +70,10 @@ export const HeaderShell = ({
   return (
     <>
       {!isMenuOpen && (
-        <div className="bg-deep-indigo text-on-deep-indigo border-b border-on-deep-indigo/15 text-xs">
-          <div className="max-w-7xl mx-auto px-5 md:px-6 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5">
-            <div className="flex items-center gap-3.5">
-              <span className="font-label text-accent-light uppercase tracking-wider hidden sm:inline">
+        <div className="bg-deep-indigo text-on-deep-indigo border-b border-accent-light/30">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-label text-xs text-accent-light font-semibold uppercase tracking-wider hidden lg:inline mr-1">
                 Follow Us
               </span>
               <a
@@ -76,36 +81,36 @@ export const HeaderShell = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Hotel Shivay Palace on Facebook"
-                className="inline-flex items-center gap-1.5 text-muted-on-dark hover:text-accent-light transition-colors duration-state-change"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white text-deep-indigo hover:bg-accent-soft border border-white/80 text-xs sm:text-[13px] font-semibold shadow-sm transition-colors duration-state-change"
               >
-                <Facebook className="w-3.5 h-3.5" aria-hidden="true" />
-                <span className="hidden md:inline">Facebook</span>
+                <FacebookIcon className="w-4 h-4 shrink-0" />
+                <span className="hidden sm:inline">Facebook</span>
               </a>
               <a
                 href={social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Hotel Shivay Palace on Instagram"
-                className="inline-flex items-center gap-1.5 text-muted-on-dark hover:text-accent-light transition-colors duration-state-change"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white text-deep-indigo hover:bg-accent-soft border border-white/80 text-xs sm:text-[13px] font-semibold shadow-sm transition-colors duration-state-change"
               >
-                <Instagram className="w-3.5 h-3.5" aria-hidden="true" />
-                <span className="hidden md:inline">Instagram</span>
+                <InstagramIcon className="w-4 h-4 shrink-0" />
+                <span className="hidden sm:inline">Instagram</span>
               </a>
               <a
                 href={social.tripadvisor}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Hotel Shivay Palace on Tripadvisor"
-                className="inline-flex items-center gap-1.5 text-muted-on-dark hover:text-accent-light transition-colors duration-state-change"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white text-deep-indigo hover:bg-accent-soft border border-white/80 text-xs sm:text-[13px] font-semibold shadow-sm transition-colors duration-state-change"
               >
-                <TripadvisorIcon className="w-3.5 h-3.5" />
-                <span className="hidden md:inline">Tripadvisor</span>
+                <TripadvisorIcon className="w-4 h-4 shrink-0" />
+                <span className="hidden sm:inline">Tripadvisor</span>
               </a>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="font-label text-accent-light uppercase tracking-wider hidden sm:inline">
-                Book / Verify On:
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-label text-xs text-accent-light font-semibold uppercase tracking-wider hidden xl:inline mr-1">
+                Book &amp; Verify On
               </span>
               {otaLinks.map((ota) => (
                 <a
@@ -113,10 +118,11 @@ export const HeaderShell = ({
                   href={ota.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-muted-on-dark hover:text-on-deep-indigo transition-colors duration-state-change font-label"
+                  aria-label={`Hotel Shivay Palace on ${ota.label}`}
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-white text-deep-indigo hover:bg-accent-soft border border-white/80 text-xs sm:text-[13px] font-semibold shadow-sm transition-colors duration-state-change"
                 >
+                  <OtaBrandIcon name={ota.label} className="w-4 h-4 shrink-0" />
                   <span>{ota.label}</span>
-                  <ExternalLink className="w-3 h-3 opacity-70" aria-hidden="true" />
                 </a>
               ))}
             </div>

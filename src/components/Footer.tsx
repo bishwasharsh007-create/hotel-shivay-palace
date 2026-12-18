@@ -1,8 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactElement } from 'react'
-import { Facebook, Instagram, ExternalLink } from 'lucide-react'
-import { TripadvisorIcon } from '@/components/SocialIcons'
+import {
+  FacebookIcon,
+  GoogleIcon,
+  InstagramIcon,
+  OtaBrandIcon,
+  TripadvisorIcon,
+} from '@/components/SocialIcons'
 import { TrackedLink } from '@/components/TrackedLink'
 import { hotelData } from '@/data/hotel'
 
@@ -35,27 +40,27 @@ export const Footer = (): ReactElement => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
-              className="w-9 h-9 rounded-full border border-on-deep-indigo/25 flex items-center justify-center text-muted-on-dark hover:text-accent-light hover:border-accent-light transition-colors duration-state-change"
+              className="w-9 h-9 rounded-full bg-white border border-white/80 flex items-center justify-center hover:scale-105 transition-transform duration-state-change"
             >
-              <Facebook className="w-4 h-4" aria-hidden="true" />
+              <FacebookIcon className="w-5 h-5" />
             </a>
             <a
               href={hotelData.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="w-9 h-9 rounded-full border border-on-deep-indigo/25 flex items-center justify-center text-muted-on-dark hover:text-accent-light hover:border-accent-light transition-colors duration-state-change"
+              className="w-9 h-9 rounded-full bg-white border border-white/80 flex items-center justify-center hover:scale-105 transition-transform duration-state-change"
             >
-              <Instagram className="w-4 h-4" aria-hidden="true" />
+              <InstagramIcon className="w-5 h-5" />
             </a>
             <a
               href={hotelData.social.tripadvisor}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Tripadvisor"
-              className="w-9 h-9 rounded-full border border-on-deep-indigo/25 flex items-center justify-center text-muted-on-dark hover:text-accent-light hover:border-accent-light transition-colors duration-state-change"
+              className="w-9 h-9 rounded-full bg-white border border-white/80 flex items-center justify-center hover:scale-105 transition-transform duration-state-change"
             >
-              <TripadvisorIcon className="w-4 h-4" />
+              <TripadvisorIcon className="w-5 h-5" />
             </a>
           </div>
         </div>
@@ -163,10 +168,10 @@ export const Footer = (): ReactElement => {
               href={hotelData.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-on-deep-indigo/20 text-xs font-label text-muted-on-dark hover:text-accent-light hover:border-accent-light transition-colors duration-state-change"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-deep-indigo hover:bg-accent-soft border border-white/80 text-xs sm:text-[13px] font-semibold shadow-sm transition-colors duration-state-change"
             >
+              <GoogleIcon className="w-4 h-4 shrink-0" />
               <span>Google ({hotelData.rating.ratingValue} ★)</span>
-              <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>
             {hotelData.otaLinks.map((ota) => (
               <a
@@ -174,10 +179,10 @@ export const Footer = (): ReactElement => {
                 href={ota.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-on-deep-indigo/20 text-xs font-label text-muted-on-dark hover:text-accent-light hover:border-accent-light transition-colors duration-state-change"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-deep-indigo hover:bg-accent-soft border border-white/80 text-xs sm:text-[13px] font-semibold shadow-sm transition-colors duration-state-change"
               >
+                <OtaBrandIcon name={ota.label} className="w-4 h-4 shrink-0" />
                 <span>{ota.label}</span>
-                <ExternalLink className="w-3 h-3" aria-hidden="true" />
               </a>
             ))}
           </div>
