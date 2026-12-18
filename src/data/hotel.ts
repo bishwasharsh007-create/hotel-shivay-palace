@@ -99,6 +99,25 @@ export interface PackageItem {
 
 export const SITE_URL = 'https://www.hotelshivaypalace.in'
 
+export const OTA_LINKS: readonly NavLinkItem[] = [
+  {
+    label: 'Booking.com',
+    href: 'https://www.booking.com/hotel/in/shivay-palace-rishikesh.html',
+  },
+  {
+    label: 'Agoda',
+    href: 'https://www.agoda.com/en-in/hotel-shivay-palace/hotel/rishikesh-in.html',
+  },
+  {
+    label: 'MakeMyTrip',
+    href: 'https://www.makemytrip.com/hotels/hotel-details/?hotelId=202604260226284584&city=CTXRI&country=IN',
+  },
+  {
+    label: 'Goibibo',
+    href: 'https://www.goibibo.com/hotels/hotel-details/?giHotelId=202604260226284584&cityCode=CTXRI',
+  },
+] as const
+
 export const LANDMARKS: readonly LandmarkItem[] = [
   {
     name: 'Shri Kailash Ashram',
@@ -580,11 +599,9 @@ export const hotelData = {
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3451.209550484328!2d78.3043678!3d30.1168167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3909176240e3fcb7%3A0xe531e900f4d4795e!2sHotel%20Shivay%20Palace!5e0!3m2!1sen!2sin!4v1797516448093!5m2!1sen!2sin',
   entitySameAs: [
     'https://www.google.com/maps?cid=16515237498861156702',
-    'https://www.booking.com/hotel/in/shivay-palace-rishikesh.html',
-    'https://www.agoda.com/en-in/hotel-shivay-palace/hotel/rishikesh-in.html',
-    'https://www.makemytrip.com/hotels/hotel-details/?hotelId=202604260226284584&city=CTXRI&country=IN',
-    'https://www.goibibo.com/hotels/hotel-details/?giHotelId=202604260226284584&cityCode=CTXRI',
+    ...OTA_LINKS.map((ota) => ota.href),
   ] as const,
+  otaLinks: OTA_LINKS,
   social: {
     facebook: 'https://www.facebook.com/people/Hotel-Shivay-Palace/61576410223206/',
     instagram: 'https://www.instagram.com/hotelshivaypalacerishikesh',

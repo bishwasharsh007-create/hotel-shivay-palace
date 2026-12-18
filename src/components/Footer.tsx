@@ -1,21 +1,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactElement } from 'react'
-import { Facebook, Instagram } from 'lucide-react'
+import { Facebook, Instagram, ExternalLink } from 'lucide-react'
+import { TripadvisorIcon } from '@/components/SocialIcons'
 import { TrackedLink } from '@/components/TrackedLink'
 import { hotelData } from '@/data/hotel'
-
-interface TripadvisorIconProps {
-  className?: string
-}
-
-const TripadvisorIcon = ({ className }: TripadvisorIconProps): ReactElement => {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2.5 14.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5zm5 0c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5zm-5-5.5c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm5 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
-    </svg>
-  )
-}
 
 export const Footer = (): ReactElement => {
   return (
@@ -161,6 +150,37 @@ export const Footer = (): ReactElement => {
           <span className="font-body text-body-md text-muted-on-dark">
             Check-in {hotelData.policies.checkInTime} · Check-out {hotelData.policies.checkOutTime}
           </span>
+        </div>
+      </div>
+
+      <div className="border-t border-on-deep-indigo/15 bg-deep-indigo/80">
+        <div className="max-w-7xl mx-auto px-5 md:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+          <span className="font-label text-label-md text-accent-light uppercase tracking-wider">
+            Also Verified &amp; Bookable On:
+          </span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={hotelData.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-on-deep-indigo/20 text-xs font-label text-muted-on-dark hover:text-accent-light hover:border-accent-light transition-colors duration-state-change"
+            >
+              <span>Google ({hotelData.rating.ratingValue} ★)</span>
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
+            {hotelData.otaLinks.map((ota) => (
+              <a
+                key={ota.label}
+                href={ota.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-on-deep-indigo/20 text-xs font-label text-muted-on-dark hover:text-accent-light hover:border-accent-light transition-colors duration-state-change"
+              >
+                <span>{ota.label}</span>
+                <ExternalLink className="w-3 h-3" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 

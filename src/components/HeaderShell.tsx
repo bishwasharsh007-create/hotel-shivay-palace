@@ -5,7 +5,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { ReactElement } from 'react'
-import { Menu, X, Phone } from 'lucide-react'
+import { Menu, X, Phone, Facebook, Instagram, ExternalLink } from 'lucide-react'
+import { TripadvisorIcon } from '@/components/SocialIcons'
 import { trackEvent } from '@/lib/analytics'
 import type { NavLinkItem } from '@/data/hotel'
 
@@ -15,6 +16,12 @@ export interface HeaderShellProps {
   navItems: readonly NavLinkItem[]
   phoneDisplay: string
   phoneHref: string
+  social: {
+    facebook: string
+    instagram: string
+    tripadvisor: string
+  }
+  otaLinks: readonly NavLinkItem[]
 }
 
 export const HeaderShell = ({
@@ -23,6 +30,8 @@ export const HeaderShell = ({
   navItems,
   phoneDisplay,
   phoneHref,
+  social,
+  otaLinks,
 }: HeaderShellProps): ReactElement => {
   const pathname = usePathname()
   const [openMenuPath, setOpenMenuPath] = useState<string | null>(null)
@@ -55,6 +64,66 @@ export const HeaderShell = ({
 
   return (
     <>
+      {!isMenuOpen && (
+        <div className="bg-deep-indigo text-on-deep-indigo border-b border-on-deep-indigo/15 text-xs">
+          <div className="max-w-7xl mx-auto px-5 md:px-6 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5">
+            <div className="flex items-center gap-3.5">
+              <span className="font-label text-accent-light uppercase tracking-wider hidden sm:inline">
+                Follow Us
+              </span>
+              <a
+                href={social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Hotel Shivay Palace on Facebook"
+                className="inline-flex items-center gap-1.5 text-muted-on-dark hover:text-accent-light transition-colors duration-state-change"
+              >
+                <Facebook className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="hidden md:inline">Facebook</span>
+              </a>
+              <a
+                href={social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Hotel Shivay Palace on Instagram"
+                className="inline-flex items-center gap-1.5 text-muted-on-dark hover:text-accent-light transition-colors duration-state-change"
+              >
+                <Instagram className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="hidden md:inline">Instagram</span>
+              </a>
+              <a
+                href={social.tripadvisor}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Hotel Shivay Palace on Tripadvisor"
+                className="inline-flex items-center gap-1.5 text-muted-on-dark hover:text-accent-light transition-colors duration-state-change"
+              >
+                <TripadvisorIcon className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">Tripadvisor</span>
+              </a>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className="font-label text-accent-light uppercase tracking-wider hidden sm:inline">
+                Book / Verify On:
+              </span>
+              {otaLinks.map((ota) => (
+                <a
+                  key={ota.label}
+                  href={ota.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-muted-on-dark hover:text-on-deep-indigo transition-colors duration-state-change font-label"
+                >
+                  <span>{ota.label}</span>
+                  <ExternalLink className="w-3 h-3 opacity-70" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       <header
         data-scrolled={isScrolled}
         className={`sticky top-0 z-50 border-b border-outline transition-colors duration-state-change [transform:translateZ(0)] ${

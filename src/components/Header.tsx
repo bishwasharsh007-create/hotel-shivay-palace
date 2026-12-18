@@ -10,6 +10,8 @@ export const Header = (): ReactElement => {
       navItems={hotelData.navItems}
       phoneDisplay={hotelData.phoneDisplay}
       phoneHref={hotelData.phoneHref}
+      social={hotelData.social}
+      otaLinks={hotelData.otaLinks}
     />
   )
 }
