@@ -228,6 +228,9 @@ const RooftopCafePage = (): ReactElement => {
                   <Link href="/rooms" className="text-pine hover:text-primary transition-colors">
                     Explore AC Rooms &rarr;
                   </Link>
+                  <Link href="/packages" className="text-pine hover:text-primary transition-colors">
+                    Couple Stay + Meals &amp; Scooty Packages &rarr;
+                  </Link>
                   <Link
                     href="/stay-near-janki-setu"
                     className="text-pine hover:text-primary transition-colors"

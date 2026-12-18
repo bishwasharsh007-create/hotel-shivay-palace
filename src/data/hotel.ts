@@ -75,6 +75,28 @@ export interface NavLinkItem {
   href: string
 }
 
+export interface PackageItem {
+  slug: string
+  title: string
+  shortTitle: string
+  durationLabel: string
+  nights: number
+  scootyDays: number
+  roomCategory: string
+  roomSlug: string
+  image: string
+  offerPriceInr: number
+  offerPriceDisplay: string
+  actualValueInr: number
+  actualValueDisplay: string
+  savingsDisplay: string
+  extrasSummary: string
+  isPopular?: boolean
+  summary: string
+  inclusions: readonly string[]
+  whatsappHref: string
+}
+
 export const SITE_URL = 'https://www.hotelshivaypalace.in'
 
 export const LANDMARKS: readonly LandmarkItem[] = [
@@ -384,6 +406,135 @@ export const TRAVEL_GUIDE_FAQS: readonly FaqItem[] = [
   },
 ] as const
 
+export const STAY_PACKAGES: readonly PackageItem[] = [
+  {
+    slug: 'couple-2n-3d',
+    title: 'Special Couple Package',
+    shortTitle: '2N / 3D Special Couple Package',
+    durationLabel: '3 Days / 2 Nights',
+    nights: 2,
+    scootyDays: 2,
+    roomCategory: 'Deluxe Room',
+    roomSlug: 'deluxe-room',
+    image: '/images/05-room-deluxe.jpg',
+    offerPriceInr: 8499,
+    offerPriceDisplay: '8,499',
+    actualValueInr: 10500,
+    actualValueDisplay: '10,500',
+    savingsDisplay: '2,001',
+    extrasSummary: 'Welcome drinks · Wi-Fi',
+    summary:
+      'Compact 2-night Rishikesh getaway pairing an AC Deluxe Room with Pure Veg breakfast & dinner plus 2 days of scooty access.',
+    inclusions: [
+      '2 Nights Stay in AC Deluxe Room',
+      '2 Times Daily 100% Pure Veg Meals (Breakfast & Dinner)',
+      '2 Days Rented Scooty for local travel',
+      'Welcome Drinks on arrival',
+      'High-Speed Wi-Fi & 24/7 Hot Water',
+      'Dedicated In-Room Service',
+    ],
+    whatsappHref:
+      'https://wa.me/918006617733?text=Hi%2C%20I%20want%20to%20book%20the%20Special%20Couple%20Package%20(3%20Days%20%2F%202%20Nights%20-%20%E2%82%B98%2C499%2FCouple)%20at%20Hotel%20Shivay%20Palace.%20Preferred%20Check-in%20Date%3A%20',
+  },
+  {
+    slug: 'couple-3n-4d',
+    title: 'Bestselling Couple Package',
+    shortTitle: '3N / 4D Bestselling Couple Package',
+    durationLabel: '4 Days / 3 Nights',
+    nights: 3,
+    scootyDays: 3,
+    roomCategory: 'Deluxe Room',
+    roomSlug: 'deluxe-room',
+    image: '/images/05-room-deluxe.jpg',
+    offerPriceInr: 12499,
+    offerPriceDisplay: '12,499',
+    actualValueInr: 15500,
+    actualValueDisplay: '15,500',
+    savingsDisplay: '3,001',
+    extrasSummary: 'Complimentary Evening Tea & Snack',
+    isPopular: true,
+    summary:
+      'Most chosen 3-night itinerary with AC Deluxe Room, daily Pure Veg meals, 3 days scooty rental, and evening tea & snacks.',
+    inclusions: [
+      '3 Nights Stay in AC Deluxe Room',
+      '2 Times Daily 100% Pure Veg Meals (Breakfast & Dinner)',
+      '3 Days Rented Scooty for local travel',
+      'Welcome Drinks & High-Speed Wi-Fi',
+      'Complimentary Evening Tea & Snack',
+      '24/7 Hot Water & Power Backup',
+    ],
+    whatsappHref:
+      'https://wa.me/918006617733?text=Hi%2C%20I%20want%20to%20book%20the%20Bestselling%20Couple%20Package%20(4%20Days%20%2F%203%20Nights%20-%20%E2%82%B912%2C499%2FCouple)%20at%20Hotel%20Shivay%20Palace.%20Preferred%20Check-in%20Date%3A%20',
+  },
+  {
+    slug: 'couple-4n-5d',
+    title: 'Premium Couple Vacation Package',
+    shortTitle: '4N / 5D Premium Couple Vacation',
+    durationLabel: '5 Days / 4 Nights',
+    nights: 4,
+    scootyDays: 4,
+    roomCategory: 'Premium Room',
+    roomSlug: 'premium-room',
+    image: '/images/06-room-premium.jpg',
+    offerPriceInr: 16499,
+    offerPriceDisplay: '16,499',
+    actualValueInr: 20500,
+    actualValueDisplay: '20,500',
+    savingsDisplay: '4,001',
+    extrasSummary: 'Free Late Check-Out (subject to availability) & Evening Tea',
+    summary:
+      'Extended 4-night Rishikesh retreat in an AC Premium Room with 4 days scooty rental, Pure Veg meals, evening tea, and flexible check-out.',
+    inclusions: [
+      '4 Nights Stay in AC Premium Room',
+      '2 Times Daily 100% Pure Veg Meals (Breakfast & Dinner)',
+      '4 Days Rented Scooty for local travel',
+      'Welcome Drinks on arrival & Evening Tea & Snack',
+      'Free Late Check-Out (subject to availability)',
+      'High-Speed Wi-Fi & 24/7 Hot Water',
+    ],
+    whatsappHref:
+      'https://wa.me/918006617733?text=Hi%2C%20I%20want%20to%20book%20the%20Premium%20Couple%20Vacation%20Package%20(5%20Days%20%2F%204%20Nights%20-%20%E2%82%B916%2C499%2FCouple)%20at%20Hotel%20Shivay%20Palace.%20Preferred%20Check-in%20Date%3A%20',
+  },
+] as const
+
+export const PACKAGE_TERMS = {
+  taxesNote: 'GST extra as applicable.',
+  scootyRule:
+    'Fuel is excluded; valid two-wheeler driving licence and original government photo ID required at handover.',
+  mealsNote:
+    '2 times daily 100% Pure Vegetarian breakfast and dinner served at our in-house kitchen / Rooftop Cafe.',
+  seasonalNote:
+    'Package rates and late check-out are subject to seasonal and long-weekend availability.',
+} as const
+
+export const PACKAGES_FAQS: readonly FaqItem[] = [
+  {
+    question: 'What is included in the ₹8,499, ₹12,499, and ₹16,499 Rishikesh couple packages?',
+    answer:
+      'Each Rishikesh couple package at Hotel Shivay Palace includes AC stay (Deluxe Room for 2N/3N or Premium Room for 4N), two daily 100% Pure Veg meals (breakfast and dinner), rented scooty days (2, 3, or 4 days), welcome drinks, high-speed Wi-Fi, and 24/7 hot water.',
+  },
+  {
+    question: 'Is fuel included with the rented scooty, and is a driving licence required?',
+    answer:
+      'Fuel is excluded and paid by guests based on riding distance. A valid two-wheeler driving licence and original government photo ID are mandatory at scooty handover. Helmet usage and traffic rules apply throughout Rishikesh and surrounding sightseeing roads.',
+  },
+  {
+    question: 'Are the included breakfast and dinner 100% pure vegetarian?',
+    answer:
+      'Yes. Every package includes two daily meals—breakfast and dinner—prepared fresh in our 100% Pure Vegetarian kitchen and Rooftop Cafe. Guests enjoy North Indian parathas, poha, masala chai, and wholesome Satvik vegetarian dinners with zero non-vegetarian items.',
+  },
+  {
+    question: 'Is Hotel Shivay Palace safe and couple-friendly with valid ID check-in?',
+    answer:
+      'Yes. Hotel Shivay Palace welcomes couples in private AC rooms with 24-hour reception, 24/7 CCTV security, and daily housekeeping in calm Muni Ki Reti. Both adult guests must present valid original government photo IDs at check-in (1:00 PM) per Uttarakhand norms.',
+  },
+  {
+    question: 'Can we customize dates or request late check-out and extra nights?',
+    answer:
+      'Yes. Message us on WhatsApp or via the booking enquiry form to adjust dates, add nights, or upgrade rooms. Free late check-out is included in the 5D/4N Premium package (subject to availability), and GST applies extra as applicable.',
+  },
+] as const
+
 export const hotelData = {
   name: 'Hotel Shivay Palace',
   shortTagline: '3-Star Hotel Near Janki Setu & Parmarth Niketan, Rishikesh',
@@ -442,6 +593,7 @@ export const hotelData = {
   navItems: [
     { label: 'Home', href: '/' },
     { label: 'Rooms', href: '/rooms' },
+    { label: 'Packages', href: '/packages' },
     { label: 'Rooftop Cafe', href: '/rooftop-cafe' },
     { label: 'Amenities', href: '/#amenities' },
     { label: 'Gallery', href: '/gallery' },
@@ -451,6 +603,7 @@ export const hotelData = {
   quickLinks: [
     { label: 'Home', href: '/' },
     { label: 'Rooms', href: '/rooms' },
+    { label: 'Couple Packages', href: '/packages' },
     { label: 'Rooftop Cafe', href: '/rooftop-cafe' },
     { label: 'Amenities', href: '/#amenities' },
     { label: 'Gallery', href: '/gallery' },

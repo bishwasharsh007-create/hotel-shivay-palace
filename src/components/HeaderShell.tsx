@@ -86,7 +86,7 @@ export const HeaderShell = ({
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-6" aria-label="Primary navigation">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 whitespace-nowrap" aria-label="Primary navigation">
           {navItems.map((item) => {
             const active = isActiveLink(item.href)
             return (

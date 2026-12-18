@@ -138,6 +138,23 @@ export const Rooms = ({
             )
           })}
         </div>
+
+        {showViewAllLink && (
+          <div className="bg-surface-elevated border border-outline rounded-xl px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="font-body text-body-md text-on-surface">
+              <strong className="font-title text-primary">Planning a Couple Getaway?</strong>{' '}
+              Bundle AC stay, daily 100% Pure Veg breakfast &amp; dinner, and a rented scooty from
+              ₹8,499/couple.
+            </p>
+            <Link
+              href="/packages"
+              className="font-label text-label-lg text-pine hover:text-primary transition-colors duration-state-change inline-flex items-center gap-1.5 shrink-0"
+            >
+              <span>Explore Couple Packages</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   )

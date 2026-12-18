@@ -8,6 +8,8 @@ export type WhatsappPlacement =
   | 'janki_setu_cta'
   | 'yatra_group_cta'
   | 'travel_guide_cta'
+  | 'packages_card'
+  | 'packages_cta'
 
 export type PhonePlacement = 'header' | 'contact' | 'footer'
 
@@ -26,6 +28,10 @@ export interface AnalyticsEventMap {
   }
   room_enquire_click: {
     room_slug: string
+    source_page: string
+  }
+  package_enquire_click: {
+    package_slug: string
     source_page: string
   }
   directions_click: {
@@ -87,6 +93,14 @@ const dispatchMetaEvent = <K extends AnalyticsEventName>(
       fbq('track', 'InitiateCheckout', {
         content_ids: [p.room_slug],
         content_type: 'hotel_room',
+      })
+      return
+    }
+    case 'package_enquire_click': {
+      const p = params as AnalyticsEventMap['package_enquire_click']
+      fbq('track', 'InitiateCheckout', {
+        content_ids: [p.package_slug],
+        content_type: 'hotel_package',
       })
       return
     }

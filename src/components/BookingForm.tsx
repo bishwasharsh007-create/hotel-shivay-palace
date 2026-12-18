@@ -12,7 +12,7 @@ import {
   Send,
   AlertCircle,
 } from 'lucide-react'
-import { hotelData } from '@/data/hotel'
+import { STAY_PACKAGES, hotelData } from '@/data/hotel'
 import { trackEvent } from '@/lib/analytics'
 
 export interface BookingFormProps {
@@ -68,6 +68,7 @@ const buildWhatsappSummary = (
   checkOut: string,
   guests: string,
   roomType: string,
+  specialRequests: string,
   sourceLabel: string
 ): string => {
   return [
@@ -79,7 +80,7 @@ const buildWhatsappSummary = (
     `- Check-out: ${checkOut}`,
     `- Guests: ${guests}`,
     `- Preferred Room: ${roomType || 'Any available room'}`,
-    `- Special Requests: ${data.specialRequests.trim() || 'None'}`,
+    `- Special Requests: ${specialRequests.trim() || 'None'}`,
     `- Source: ${sourceLabel}`,
   ].join('\n')
 }
@@ -94,10 +95,11 @@ export const BookingForm = ({
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const roomParam = searchParams.get('room')
+  const packageParam = searchParams.get('package')
   const checkInParam = searchParams.get('checkIn')
   const checkOutParam = searchParams.get('checkOut')
   const guestsParam = searchParams.get('guests')
-  const queryKey = `${roomParam ?? ''}|${checkInParam ?? ''}|${checkOutParam ?? ''}|${guestsParam ?? ''}`
+  const queryKey = `${roomParam ?? ''}|${packageParam ?? ''}|${checkInParam ?? ''}|${checkOutParam ?? ''}|${guestsParam ?? ''}`
 
   const minDate = useSyncExternalStore(
     emptySubscribe,
@@ -115,14 +117,24 @@ export const BookingForm = ({
     checkIn?: string
     checkOut?: string
     guests?: string
+    specialRequests?: string
   } | null>(null)
   const [submittedEnquiry, setSubmittedEnquiry] =
     useState<SubmittedEnquiry | null>(null)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [copied, setCopied] = useState(false)
 
+  const paramMatchedPackage =
+    STAY_PACKAGES.find((pkg) => pkg.slug === packageParam) ?? null
+
   const paramMatchedRoom =
-    roomOptions.find((room) => room.slug === roomParam)?.name ?? ''
+    roomOptions.find((room) => room.slug === roomParam)?.name ??
+    paramMatchedPackage?.roomCategory ??
+    ''
+
+  const paramDefaultSpecialRequests = paramMatchedPackage
+    ? `Interested in: ${paramMatchedPackage.title} (${paramMatchedPackage.durationLabel} - ₹${paramMatchedPackage.offerPriceDisplay}/Couple)`
+    : ''
 
   const currentOverrides =
     overrides && overrides.queryKey === queryKey ? overrides : null
@@ -143,14 +155,18 @@ export const BookingForm = ({
     currentOverrides?.guests !== undefined
       ? currentOverrides.guests
       : guestsParam || formData.guests
+  const selectedSpecialRequests =
+    currentOverrides?.specialRequests !== undefined
+      ? currentOverrides.specialRequests
+      : paramDefaultSpecialRequests || formData.specialRequests
 
   useEffect(() => {
-    if (!paramMatchedRoom && !checkInParam && !checkOutParam) return
+    if (!paramMatchedRoom && !paramMatchedPackage && !checkInParam && !checkOutParam) return
     const bookingElement = document.getElementById('booking')
     if (bookingElement) {
       bookingElement.scrollIntoView({ behavior: 'smooth' })
     }
-  }, [paramMatchedRoom, checkInParam, checkOutParam])
+  }, [paramMatchedRoom, paramMatchedPackage, checkInParam, checkOutParam])
 
   const validateForm = (): boolean => {
     const newErrors: Record<string, string> = {}
@@ -210,6 +226,7 @@ export const BookingForm = ({
       selectedCheckOut,
       selectedGuests,
       selectedRoomType,
+      selectedSpecialRequests,
       sourceLabel
     )
     const whatsappUrl = `${whatsappBaseUrl}?text=${encodeURIComponent(summaryText)}`
@@ -229,7 +246,7 @@ export const BookingForm = ({
           checkOut: selectedCheckOut,
           guests: resolvedGuests,
           roomType: resolvedRoomType,
-          specialRequests: formData.specialRequests.trim(),
+          specialRequests: selectedSpecialRequests.trim(),
           sourcePage,
           website: honeypot,
         }),
@@ -270,7 +287,13 @@ export const BookingForm = ({
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ): void => {
     const { name, value } = e.target
-    if (name === 'roomType' || name === 'checkIn' || name === 'checkOut' || name === 'guests') {
+    if (
+      name === 'roomType' ||
+      name === 'checkIn' ||
+      name === 'checkOut' ||
+      name === 'guests' ||
+      name === 'specialRequests'
+    ) {
       setOverrides((prev) => ({
         ...(prev && prev.queryKey === queryKey ? prev : { queryKey }),
         queryKey,
@@ -511,7 +534,7 @@ export const BookingForm = ({
         <textarea
           id="specialRequests"
           name="specialRequests"
-          value={formData.specialRequests}
+          value={selectedSpecialRequests}
           onChange={handleChange}
           rows={2}
           className="w-full rounded-DEFAULT border border-outline bg-surface px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary resize-none"
@@ -538,6 +561,7 @@ export const BookingForm = ({
                     selectedCheckOut,
                     selectedGuests,
                     selectedRoomType,
+                    selectedSpecialRequests,
                     sourceLabel
                   )
                 )}`}

@@ -2,6 +2,8 @@ import {
   SITE_URL,
   HOME_FAQS,
   ROOFTOP_MENU_SECTIONS,
+  STAY_PACKAGES,
+  PACKAGES_FAQS,
   hotelData,
   type FaqItem,
 } from '@/data/hotel'
@@ -349,6 +351,61 @@ export const buildTravelGuidePageSchema = ({
         about: { '@id': hotelId },
       },
       buildFaqEntity(faqs),
+    ],
+  }
+}
+
+export const buildPackagesPageSchema = ({
+  title,
+  description,
+}: {
+  title: string
+  description: string
+}): SchemaGraph => {
+  const pageUrl = `${SITE_URL}/packages`
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildBreadcrumbEntity([
+        { name: 'Home', path: '/' },
+        { name: 'Packages', path: '/packages' },
+      ]),
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        name: title,
+        description,
+        url: pageUrl,
+        isPartOf: { '@id': websiteId },
+        about: { '@id': hotelId },
+      },
+      {
+        '@type': 'OfferCatalog',
+        name: 'Rishikesh Couple Stay Packages',
+        url: pageUrl,
+        itemListElement: STAY_PACKAGES.map((pkg) => ({
+          '@type': 'Offer',
+          name: `${pkg.title} (${pkg.durationLabel})`,
+          description: pkg.summary,
+          url: `${SITE_URL}/contact?package=${pkg.slug}#booking`,
+          priceCurrency: 'INR',
+          price: pkg.offerPriceInr,
+          availability: 'https://schema.org/InStock',
+          itemOffered: {
+            '@type': 'HotelRoom',
+            name: pkg.roomCategory,
+            image: toAbsoluteUrl(pkg.image),
+          },
+          offeredBy: {
+            '@type': 'Hotel',
+            '@id': hotelId,
+            name: hotelData.name,
+            url: SITE_URL,
+          },
+        })),
+      },
+      buildFaqEntity(PACKAGES_FAQS),
     ],
   }
 }

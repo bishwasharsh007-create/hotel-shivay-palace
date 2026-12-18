@@ -166,6 +166,12 @@ const RoomsPage = (): ReactElement => {
               </span>
               <div className="flex flex-wrap gap-5 text-sm font-semibold">
                 <Link
+                  href="/packages"
+                  className="text-primary-700 hover:text-accent-600 transition-colors"
+                >
+                  Couple Packages (From ₹8,499) &rarr;
+                </Link>
+                <Link
                   href="/rooftop-cafe"
                   className="text-primary-700 hover:text-accent-600 transition-colors"
                 >

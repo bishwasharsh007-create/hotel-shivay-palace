@@ -5,9 +5,10 @@
 For complete structured facts, room specifications, 100% Pure Veg menu categories, the full 13-landmark West Bank vs. East Bank spatial matrix, entity aliases, and traveler-fit summaries, see:
 https://www.hotelshivaypalace.in/llms-full.txt
 
-## Site Directory (12 Indexable Routes)
+## Site Directory (13 Indexable Routes)
 - [Home](https://www.hotelshivaypalace.in/) — Property overview, West Bank vs. East Bank USP, rooms, 100% Pure Veg Rooftop Cafe, amenities, gallery, location map, and direct booking form.
 - [Rooms & Tariffs](https://www.hotelshivaypalace.in/rooms) — Four AC room categories (₹2,399–₹4,499 indicative/night), bed specs, guest capacities, and side-by-side comparison.
+- [Couple Packages](https://www.hotelshivaypalace.in/packages) — 2N/3D (₹8,499), 3N/4D (₹12,499), and 4N/5D (₹16,499) Rishikesh couple stay packages with AC room, 2 daily Pure Veg meals, and rented scooty.
 - [100% Pure Veg Rooftop Cafe](https://www.hotelshivaypalace.in/rooftop-cafe) — Open-air vegetarian kitchen (7:00 AM–11:00 PM last order, 50+ veg items), menu highlights, and table reservation via WhatsApp.
 - [Stay Near Janki Setu](https://www.hotelshivaypalace.in/stay-near-janki-setu) — Landmark hub covering same-bank Muni Ki Reti car access and pedestrian walks across Janki Setu to Swarg Ashram and Parmarth Niketan.
 - [Stay Near Hemkund Sahib Gurudwara](https://www.hotelshivaypalace.in/stay-near-hemkund-sahib-gurudwara) — Yatra and family NH-7 overnight stopover 600 m (8-min walk / 3-min drive) from Gurudwara Sri Hemkunt Sahib.

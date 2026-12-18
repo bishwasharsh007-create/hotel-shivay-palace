@@ -340,9 +340,18 @@ const StayNearJankiSetuPage = (): ReactElement => {
 
         <section className="py-12 px-5 md:px-6 bg-surface">
           <div className="max-w-7xl mx-auto flex flex-col gap-6">
-            <h2 className="font-headline text-headline-md text-primary">
-              Plan More of Your Rishikesh Stay
-            </h2>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h2 className="font-headline text-headline-md text-primary">
+                Plan More of Your Rishikesh Stay
+              </h2>
+              <Link
+                href="/packages"
+                className="font-label text-label-lg text-pine hover:text-primary transition-colors inline-flex items-center gap-1.5"
+              >
+                <span>Couple Packages With Scooty (From ₹8,499)</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {crossLinks.map((item) => (
                 <Link

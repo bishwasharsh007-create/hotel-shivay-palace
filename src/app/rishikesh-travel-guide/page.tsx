@@ -524,6 +524,13 @@ const RishikeshTravelGuidePage = (): ReactElement => {
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>Ask Front Desk on WhatsApp</span>
                 </TrackedLink>
+                <Link
+                  href="/packages"
+                  className="btn-outline inline-flex items-center gap-2"
+                >
+                  <span>Couple Packages (From ₹8,499)</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
                 <TrackedLink
                   href={hotelData.googleMapsUrl}
                   target="_blank"

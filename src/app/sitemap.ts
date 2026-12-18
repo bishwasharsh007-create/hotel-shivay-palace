@@ -18,6 +18,12 @@ const sitemap = (): MetadataRoute.Sitemap => {
       priority: 0.9,
     },
     {
+      url: `${SITE_URL}/packages`,
+      lastModified: new Date('2026-12-18'),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: `${SITE_URL}/rooftop-cafe`,
       lastModified,
       changeFrequency: 'weekly',
